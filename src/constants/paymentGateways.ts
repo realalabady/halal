@@ -25,7 +25,8 @@ export type GatewayId =
   | "madfu"
   | "neoleap"
   | "tamara"
-  | "tabby";
+  | "tabby"
+  | "paymob";
 
 export type GatewayEnvironment = "sandbox" | "production";
 
@@ -288,6 +289,60 @@ export const PAYMENT_GATEWAYS: readonly GatewayDescriptor[] = [
         help:
           "مطلوب: تابي ترفض إنشاء جلسة الدفع بدونه. تجده في لوحة تابي " +
           "ضمن بيانات المتجر، ويكون غالباً رمز بلد المتجر مثل SAU.",
+      },
+      ENVIRONMENT_FIELD,
+    ],
+  },
+  {
+    id: "paymob",
+    name: "Paymob (بايموب)",
+    description: "ادفع ببطاقة مدى أو فيزا أو ماستركارد أو Apple Pay",
+    logo: "/payments/paymob.svg",
+    logoAlt: "Paymob بايموب",
+    fallbackIcon: CreditCard,
+    flow: "redirect",
+    credentialFields: [
+      {
+        key: "secretKey",
+        label: "المفتاح السرّي (Secret Key)",
+        placeholder: "sk_test_… أو sk_live_…",
+        kind: "password",
+        required: true,
+        secret: true,
+        help:
+          "من لوحة Accept: الإعدادات ← API Keys. المفتاح يختلف بين التجربة " +
+          "والإنتاج، وبادئته يجب أن تطابق البيئة المختارة أدناه.",
+      },
+      {
+        key: "publicKey",
+        label: "المفتاح العام (Public Key)",
+        placeholder: "pk_test_… أو pk_live_…",
+        kind: "text",
+        required: true,
+        secret: false,
+        help: "يظهر في رابط صفحة الدفع، فليس سرّاً. يختلف أيضاً بين البيئتين.",
+      },
+      {
+        key: "apiKey",
+        label: "مفتاح الـ API (API Key)",
+        kind: "password",
+        required: true,
+        secret: true,
+        help:
+          "نصّ طويل من نفس صفحة API Keys. واحد للبيئتين. يُستخدم للاستعلام " +
+          "عن حالة الدفع، وبدونه لا يتأكّد الطلب.",
+      },
+      {
+        key: "integrationIds",
+        label: "معرّفات التكامل (Integration IDs)",
+        placeholder: "4345907, 4345912",
+        kind: "text",
+        required: true,
+        secret: false,
+        help:
+          "من لوحة Accept: الإعدادات ← Payment Integrations. أدخل المعرّفات " +
+          "التي تريد إظهارها (بطاقة، محفظة، Apple Pay) مفصولة بفاصلة. " +
+          "يجب أن تكون من نفس البيئة (تجربة/إنتاج) كالمفتاح السرّي.",
       },
       ENVIRONMENT_FIELD,
     ],

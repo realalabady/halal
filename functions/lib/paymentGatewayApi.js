@@ -59,6 +59,7 @@ const gatewayStore_1 = require("./gatewayStore");
 Object.defineProperty(exports, "GatewayConfigError", { enumerable: true, get: function () { return gatewayStore_1.GatewayConfigError; } });
 const gatewayHttp_1 = require("./gatewayHttp");
 const orderPricing_1 = require("./orderPricing");
+const invoiceSnapshot_1 = require("./invoiceSnapshot");
 const paymentReconcile_1 = require("./paymentReconcile");
 const gatewayTypes_1 = require("./gatewayTypes");
 /** ساعتان: بعدها تُعدّ محاولة الدفع منتهية. */
@@ -277,7 +278,7 @@ function buildPaymentGatewayFunctions(deps) {
     });
     // ==================== إنشاء عملية دفع ====================
     const paymentGatewayCreateCheckout = functions.https.onCall(async (data, context) => {
-        var _a, _b;
+        var _a, _b, _c;
         const storeId = await requireStoreId(data);
         if (!context.auth) {
             throw new functions.https.HttpsError("unauthenticated", "يجب تسجيل الدخول لإتمام الدفع");
@@ -304,6 +305,8 @@ function buildPaymentGatewayFunctions(deps) {
         // نرسل عنوان المتجر لأنه موضع التسليم الحقيقي.
         const storeSettingsSnap = await (0, storePaths_1.settingsRef)(storeId, "store").get();
         const storeBlock = (((_a = storeSettingsSnap.data()) === null || _a === void 0 ? void 0 : _a.store) || {});
+        // الهوية النظامية للفاتورة، من نفس القراءة — لا استعلام إضافي.
+        const businessBlock = (((_b = storeSettingsSnap.data()) === null || _b === void 0 ? void 0 : _b.business) || {});
         const pickupAddress = resolvePickupAddress(asString(storeBlock.storeAddress), asString(storeBlock.storeName));
         const gatewayAddress = fulfillment === "pickup"
             ? pickupAddress
@@ -318,7 +321,7 @@ function buildPaymentGatewayFunctions(deps) {
         const draft = {
             userId: uid,
             customer: customerName,
-            email: asString(data === null || data === void 0 ? void 0 : data.email) || ((_b = context.auth.token) === null || _b === void 0 ? void 0 : _b.email) || "",
+            email: asString(data === null || data === void 0 ? void 0 : data.email) || ((_c = context.auth.token) === null || _c === void 0 ? void 0 : _c.email) || "",
             phone: mobile,
             items: pricing.items.map((item) => ({
                 productId: item.productId,
@@ -343,6 +346,9 @@ function buildPaymentGatewayFunctions(deps) {
                 nationalAddress: asString(address.nationalAddress),
             },
             notes: asString(data === null || data === void 0 ? void 0 : data.notes),
+            // ختم الفاتورة هنا، على المسوّدة: المصالحة تنسخ المسوّدة كما هي إلى
+            // مستند الطلب، فالختم يسري على كل بوابة بلا تعديل في المصالحة.
+            ...(0, invoiceSnapshot_1.buildInvoiceSnapshot)(businessBlock, pricing.total, pricing.vat),
         };
         let creds;
         let environment;

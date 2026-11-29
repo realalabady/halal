@@ -249,12 +249,110 @@ function pureTests() {
     }
   });
 
+  // --- Paymob: المحوّلات النقية ---
+  console.log("\nPaymob");
+  const paymob = require("../lib/paymobAdapter");
+
+  check("Paymob: المبلغ يُحوَّل إلى هللات صحيحة", () => {
+    assertEqual(paymob.toCents(10), 1000, "عشرة ريالات");
+    assertEqual(paymob.toCents(10.555), 1056, "تقريب لأعلى");
+    assertEqual(paymob.toCents(0.07), 7, "سبع هللات");
+    assertEqual(paymob.fromCents(1056), 10.56, "العودة من الهللات");
+  });
+
+  check("Paymob: معرّفات التكامل تُحلَّل من نصّ الأدمن", () => {
+    assertEqual(
+      JSON.stringify(paymob.parseIntegrationIds("4345907, 4345912")),
+      JSON.stringify([4345907, 4345912]),
+      "فاصلة ومسافة",
+    );
+    assertEqual(
+      JSON.stringify(paymob.parseIntegrationIds(" 12\n13;14 ")),
+      JSON.stringify([12, 13, 14]),
+      "سطر وفاصلة منقوطة",
+    );
+    assertEqual(
+      JSON.stringify(paymob.parseIntegrationIds("card")),
+      JSON.stringify(["card"]),
+      "الاسم النصّي يبقى نصّاً",
+    );
+    assertEqual(
+      JSON.stringify(paymob.parseIntegrationIds(undefined)),
+      "[]",
+      "الفراغ يُعطي مصفوفة فارغة",
+    );
+  });
+
+  check("Paymob: الاسم يُقسم إلى أول وأخير", () => {
+    const one = paymob.splitName("أحمد");
+    assertEqual(one.firstName, "أحمد", "الاسم الأول");
+    assertEqual(one.lastName, "أحمد", "الأخير يُكرّر الأول عند غيابه");
+    const two = paymob.splitName("أحمد بن علي الشمري");
+    assertEqual(two.firstName, "أحمد", "الأول");
+    assertEqual(two.lastName, "بن علي الشمري", "باقي الاسم");
+    assertEqual(paymob.splitName("").firstName, "عميل", "الفراغ له بديل");
+  });
+
+  check("Paymob: بادئة المفتاح تُطابَق مع البيئة", () => {
+    assert(
+      paymob.keyMatchesEnvironment("sk_live_abc", "production"),
+      "live مع الإنتاج",
+    );
+    assert(
+      !paymob.keyMatchesEnvironment("sk_test_abc", "production"),
+      "test مع الإنتاج يُرفض",
+    );
+    assert(
+      paymob.keyMatchesEnvironment("sk_test_abc", "sandbox"),
+      "test مع التجربة",
+    );
+    assert(
+      !paymob.keyMatchesEnvironment("pk_live_abc", "sandbox"),
+      "live مع التجربة يُرفض",
+    );
+    assert(
+      paymob.keyMatchesEnvironment("legacy-key", "production"),
+      "مفتاح بلا بادئة يُقبل",
+    );
+  });
+
+  check("Paymob: الاسترداد والإبطال يسبقان success في التسوية", () => {
+    // المعاملة المستردّة تبقى success: true عند Paymob.
+    assertEqual(
+      paymob.mapInquiryState({ id: 1, success: true, is_refunded: true }),
+      "refunded",
+      "مستردّة",
+    );
+    assertEqual(
+      paymob.mapInquiryState({ id: 1, success: true, is_voided: true }),
+      "cancelled",
+      "مبطَلة",
+    );
+    assertEqual(
+      paymob.mapInquiryState({ id: 1, success: true }),
+      "paid",
+      "مدفوعة",
+    );
+    assertEqual(
+      paymob.mapInquiryState({ id: 1, success: false }),
+      "failed",
+      "فاشلة",
+    );
+    assertEqual(
+      paymob.mapInquiryState({ id: 1, success: false, pending: true }),
+      "pending",
+      "معلّقة",
+    );
+    assertEqual(paymob.mapInquiryState(null), "pending", "لا معاملة بعد");
+    assertEqual(paymob.mapInquiryState({}), "pending", "جسم بلا id");
+  });
+
   // --- السجل ---
   console.log("\nالسجل");
   const registry = require("../lib/gatewayRegistry");
 
-  check("السجل يحمل البوابات الخمس", () => {
-    for (const id of ["mispay", "madfu", "neoleap", "tamara", "tabby"]) {
+  check("السجل يحمل البوابات الستّ", () => {
+    for (const id of ["mispay", "madfu", "neoleap", "tamara", "tabby", "paymob"]) {
       assert(registry.GATEWAY_ADAPTERS[id], `البوابة ${id} غير مسجّلة`);
     }
   });
@@ -271,6 +369,23 @@ function pureTests() {
       !registry.secretFieldsOf("tabby").includes("publicKey"),
       "المفتاح العام لتابي ليس سرّاً",
     );
+  });
+
+  check("Paymob: الحقول السرّية مُقنّعة والعامّة ظاهرة", () => {
+    const secrets = registry.secretFieldsOf("paymob");
+    assert(secrets.includes("secretKey"), "المفتاح السرّي يجب أن يكون مُقنّعاً");
+    assert(secrets.includes("apiKey"), "مفتاح الـ API يجب أن يكون مُقنّعاً");
+    assert(!secrets.includes("publicKey"), "المفتاح العام ليس سرّاً");
+    assert(
+      !secrets.includes("integrationIds"),
+      "معرّفات التكامل ليست سرّاً",
+    );
+    for (const field of ["secretKey", "publicKey", "apiKey", "integrationIds"]) {
+      assert(
+        paymob.paymobAdapter.requiredCredentials.includes(field),
+        `الحقل ${field} مفقود من المطلوبة`,
+      );
+    }
   });
 
   check("كل محوّل يستوفي العقد", () => {

@@ -47,6 +47,7 @@ const functions = __importStar(require("firebase-functions"));
 const mispayClient_1 = require("./mispayClient");
 const madfuClient_1 = require("./madfuClient");
 const neoleapClient_1 = require("./neoleapClient");
+const paymobAdapter_1 = require("./paymobAdapter");
 const tabbyAdapter_1 = require("./tabbyAdapter");
 const tamaraAdapter_1 = require("./tamaraAdapter");
 const mockGateway_1 = require("./mockGateway");
@@ -59,6 +60,7 @@ exports.GATEWAY_ADAPTERS = {
     // tamaraClient.ts / tabbyClient.ts باقيان للدوال القديمة دون تغيير.
     [tamaraAdapter_1.tamaraAdapter.id]: tamaraAdapter_1.tamaraAdapter,
     [tabbyAdapter_1.tabbyAdapter.id]: tabbyAdapter_1.tabbyAdapter,
+    [paymobAdapter_1.paymobAdapter.id]: paymobAdapter_1.paymobAdapter,
 };
 // بوابة وهمية للاختبار المحلي الكامل. الحارس هو FUNCTIONS_EMULATOR، وهو
 // متغيّر لا وجود له في الدوال المنشورة، فلا تظهر هذه البوابة في الإنتاج.
@@ -72,6 +74,8 @@ exports.GATEWAY_SECRET_FIELDS = {
     neoleap: ["tranportalPassword", "resourceKey", "iv"],
     tamara: ["apiToken"],
     tabby: ["secretKey"],
+    // publicKey ليس سرّاً: يظهر في رابط صفحة الدفع نفسه.
+    paymob: ["secretKey", "apiKey"],
 };
 /** يُرجع المحوّل أو يرفع خطأ نداء واضحاً. */
 function requireAdapter(gatewayId) {

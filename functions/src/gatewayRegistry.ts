@@ -12,6 +12,7 @@ import type { GatewayAdapter } from "./gatewayTypes";
 import { misPayAdapter } from "./mispayClient";
 import { madfuAdapter } from "./madfuClient";
 import { neoleapAdapter } from "./neoleapClient";
+import { paymobAdapter } from "./paymobAdapter";
 import { tabbyAdapter } from "./tabbyAdapter";
 import { tamaraAdapter } from "./tamaraAdapter";
 import { isEmulator, mockAdapter } from "./mockGateway";
@@ -25,6 +26,7 @@ export const GATEWAY_ADAPTERS: Record<string, GatewayAdapter> = {
   // tamaraClient.ts / tabbyClient.ts باقيان للدوال القديمة دون تغيير.
   [tamaraAdapter.id]: tamaraAdapter,
   [tabbyAdapter.id]: tabbyAdapter,
+  [paymobAdapter.id]: paymobAdapter,
 };
 
 // بوابة وهمية للاختبار المحلي الكامل. الحارس هو FUNCTIONS_EMULATOR، وهو
@@ -40,6 +42,8 @@ export const GATEWAY_SECRET_FIELDS: Record<string, readonly string[]> = {
   neoleap: ["tranportalPassword", "resourceKey", "iv"],
   tamara: ["apiToken"],
   tabby: ["secretKey"],
+  // publicKey ليس سرّاً: يظهر في رابط صفحة الدفع نفسه.
+  paymob: ["secretKey", "apiKey"],
 };
 
 /** يُرجع المحوّل أو يرفع خطأ نداء واضحاً. */

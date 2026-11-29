@@ -93,11 +93,19 @@ const GatewaySettingsCard: React.FC<Props> = ({ gateway }) => {
       // "internal" من دالة سحابية غالباً يعني أنها غير منشورة: النداء يرجع
       // ٤٠٤ بلا ترويسات CORS فيظهر في المتصفّح كخطأ CORS مُضلِّل.
       const code = (error as { code?: string })?.code || "";
+      // invalid-argument هنا يعني غالباً بوابة لا يعرفها الخادم: السجل في
+      // الواجهة أحدث من الدوال المنشورة. رسالة الخادم تُعرض كما هي لأنها
+      // تُسمّي البوابة، بخلاف "تعذّر قراءة الإعدادات" التي تُخفي السبب.
+      const serverMessage =
+        error instanceof Error ? error.message : "";
       setLoadError(
         code.includes("internal") || code.includes("not-found")
           ? "تعذّر الوصول إلى دوال بوابات الدفع. غالباً لم تُنشر بعد — " +
               "نفّذ: firebase deploy --only functions"
-          : "تعذّر قراءة الإعدادات المحفوظة.",
+          : code.includes("invalid-argument") && serverMessage
+            ? `${serverMessage} — غالباً لم تُنشر الدوال بعد: ` +
+              "firebase deploy --only functions"
+            : "تعذّر قراءة الإعدادات المحفوظة.",
       );
     } finally {
       setLoading(false);
@@ -184,7 +192,14 @@ const GatewaySettingsCard: React.FC<Props> = ({ gateway }) => {
     } catch (error) {
       console.error(`${gateway.id}: فشل التفعيل`, error);
       setEnabled(!next);
-      showToast("تعذّر تحديث حالة البوابة", "error");
+      // رسالة الخادم تُسمّي السبب (بوابة غير معروفة، صلاحية ناقصة)؛
+      // النصّ العام كان يُظهر التراجع بلا تفسير.
+      showToast(
+        error instanceof Error && error.message
+          ? error.message
+          : "تعذّر تحديث حالة البوابة",
+        "error",
+      );
     }
   };
 
