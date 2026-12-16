@@ -142,6 +142,11 @@ export interface FirestoreOrder {
   gatewayProviderRef?: string;
   gatewayStatusCode?: string;
   /**
+   * مزوّد التقسيط وراء بوابة وسيطة ("tamara" / "tabby" عبر Paymob).
+   * يبقى فارغاً للبطاقة والمحفظة وللبوابات المباشرة.
+   */
+  gatewaySubMethod?: string;
+  /**
    * الطلب دُفع لكن المخزون لم يكن كافياً وقت المصالحة.
    * الطلب المدفوع لا يُسقَط أبداً، فيُعلَّم ويُنبَّه صاحب المتجر.
    */

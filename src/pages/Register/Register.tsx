@@ -11,6 +11,7 @@ import { auth } from "../../config/firebase";
 import { useStore } from "../../store/useStore";
 import { createOrUpdateUser, getUserById } from "../../services/firestore";
 import "../Login/Login.css";
+import { BRAND } from "../../constants/brand";
 
 const Register: React.FC = () => {
   const [name, setName] = useState("");
@@ -135,7 +136,7 @@ const Register: React.FC = () => {
         <div className="login-box">
           <div className="login-header">
             <Link to="/" className="login-logo">
-              <span className="logo-text">{storeInfo.storeName || "حلال"}</span>
+              <span className="logo-text">{storeInfo.storeName || BRAND.nameAr}</span>
             </Link>
             <h1>إنشاء حساب جديد</h1>
             <p>أنشئ حسابك للاستفادة من جميع المميزات</p>

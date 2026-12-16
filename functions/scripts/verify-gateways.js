@@ -293,6 +293,23 @@ function pureTests() {
     assertEqual(paymob.splitName("").firstName, "عميل", "الفراغ له بديل");
   });
 
+  check("Paymob: الجوال يُرسل بصيغة E.164", () => {
+    assertEqual(paymob.toE164Saudi("0512345678"), "+966512345678", "محلّي");
+    assertEqual(paymob.toE164Saudi("512345678"), "+966512345678", "بلا صفر");
+    assertEqual(paymob.toE164Saudi("966512345678"), "+966512345678", "برمز الدولة");
+    assertEqual(
+      paymob.toE164Saudi("00966512345678"),
+      "+966512345678",
+      "بصيغة 00966",
+    );
+    assertEqual(
+      paymob.toE164Saudi("+966 51 234 5678"),
+      "+966512345678",
+      "مع مسافات وعلامة زائد",
+    );
+    assertEqual(paymob.toE164Saudi(""), "", "الفراغ يبقى فارغاً");
+  });
+
   check("Paymob: بادئة المفتاح تُطابَق مع البيئة", () => {
     assert(
       paymob.keyMatchesEnvironment("sk_live_abc", "production"),
@@ -345,6 +362,37 @@ function pureTests() {
     );
     assertEqual(paymob.mapInquiryState(null), "pending", "لا معاملة بعد");
     assertEqual(paymob.mapInquiryState({}), "pending", "جسم بلا id");
+  });
+
+  check("Paymob: مزوّد التقسيط الوسيط يُستخرج، وغيره لا يُخترع", () => {
+    assertEqual(
+      paymob.detectSubMethod({ source_data: { type: "tamara" } }),
+      "tamara",
+      "تمارا من source_data.type",
+    );
+    assertEqual(
+      paymob.detectSubMethod({ source_data: { sub_type: "Tabby" } }),
+      "tabby",
+      "تابي من sub_type رغم اختلاف الحالة",
+    );
+    assertEqual(
+      paymob.detectSubMethod({ payment_method: "TAMARA_INSTALLMENTS" }),
+      "tamara",
+      "تمارا من payment_method كجزء من نصّ أطول",
+    );
+    assertEqual(
+      paymob.detectSubMethod({
+        source_data: { type: "card", sub_type: "MasterCard" },
+      }),
+      undefined,
+      "البطاقة ليست تقسيطاً",
+    );
+    assertEqual(
+      paymob.detectSubMethod({ source_data: { type: "wallet" } }),
+      undefined,
+      "المحفظة ليست تقسيطاً",
+    );
+    assertEqual(paymob.detectSubMethod(null), undefined, "لا معاملة");
   });
 
   // --- السجل ---

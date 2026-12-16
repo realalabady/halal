@@ -57,7 +57,7 @@
   background: white;
   border-radius: 16px;
   padding: 25px;
-  box-shadow: 0 2px 10px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06);
 }
 
 .cart-item {
@@ -212,7 +212,7 @@
   background: white;
   border-radius: 16px;
   padding: 25px;
-  box-shadow: 0 2px 10px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06);
   position: sticky;
   top: 120px;
 }

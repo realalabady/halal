@@ -27,6 +27,7 @@ import {
 import type { PublicGatewayStatusMap } from "../../constants/paymentGateways";
 import { createGatewayCheckout } from "../../services/paymentGateways";
 import "./Checkout.css";
+import { BRAND } from "../../constants/brand";
 
 interface ShippingSettings {
   freeShippingThreshold: number;
@@ -759,7 +760,7 @@ const Checkout: React.FC = () => {
                           )}
                           <p>
                             <strong>اسم الحساب:</strong>{" "}
-                            {storeInfo.storeName || "حلال"}
+                            {storeInfo.storeName || BRAND.nameAr}
                           </p>
                           <p>
                             <strong>رقم الآيبان:</strong>{" "}

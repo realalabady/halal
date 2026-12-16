@@ -240,11 +240,20 @@ export function resolvePaymentDetails(
   const providerMatch = providerRefCandidates.find((c) => !!c.ref);
 
   const isPaid = order.paymentStatus === "paid";
-  const count = DECLARED_INSTALLMENTS[methodId];
+  // بوابة وسيطة (Paymob) تحمل تمارا وتابي داخلها: الطلب تقسيط فعلاً، لكن
+  // methodId هو "paymob". المزوّد الفعلي يصل من الخادم في gatewaySubMethod،
+  // وهو وحده ما يُعلن عدد الدفعات هنا — لا نستنتجه من اسم البوابة.
+  const subMethod = order.gatewaySubMethod || "";
+  const count =
+    DECLARED_INSTALLMENTS[methodId] ?? DECLARED_INSTALLMENTS[subMethod];
   const total = Number(order.total) || 0;
 
   return {
-    methodLabel: paymentMethodLabel(methodId),
+    // "Paymob (بايموب) — تمارا": سطر "٣ دفعات" تحت اسم بوابة بطاقات وحده
+    // يقرأ كخطأ. اسم المزوّد الفعلي يجعل الوثيقة متّسقة مع ما دفعه العميل.
+    methodLabel: subMethod
+      ? `${paymentMethodLabel(methodId)} — ${paymentMethodLabel(subMethod)}`
+      : paymentMethodLabel(methodId),
     gatewayId: descriptor?.id,
     logo: descriptor?.logo,
     planNote: descriptor?.description,

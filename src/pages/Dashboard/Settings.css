@@ -27,7 +27,7 @@
   border-radius: 12px;
   padding: 15px;
   height: fit-content;
-  box-shadow: 0 2px 8px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
 }
 
 .tab-btn {
@@ -65,7 +65,7 @@
 .settings-card {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
   overflow: hidden;
 }
 
@@ -266,7 +266,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #d8d1c5;
+  background-color: #d4d4d8;
   transition: 0.3s;
   border-radius: 26px;
 }
@@ -554,8 +554,8 @@
   margin: 0 0 4px;
   padding: 10px 14px;
   border-radius: var(--radius-sm, 10px);
-  background: var(--primary-tint, rgba(15, 95, 88, 0.1));
-  color: var(--ink, #16201e);
+  background: var(--primary-tint, rgba(184, 70, 26, 0.1));
+  color: var(--ink, #18181b);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -563,7 +563,7 @@
 .settings-subsection {
   margin-top: 8px;
   padding-top: 16px;
-  border-top: 1px solid var(--line, #e9e3d9);
+  border-top: 1px solid var(--line, #e4e4e7);
   display: grid;
   gap: 16px;
 }
@@ -572,7 +572,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink, #16201e);
+  color: var(--ink, #18181b);
 }
 
 .settings-warning {
@@ -605,9 +605,9 @@
   align-items: center;
   gap: 16px;
   padding: 14px;
-  border: 1px dashed var(--line-strong, #d8d1c5);
+  border: 1px dashed var(--line-strong, #d4d4d8);
   border-radius: var(--radius, 14px);
-  background: var(--surface-2, #fdfcf9);
+  background: var(--surface-2, #fafafa);
 }
 
 .logo-preview {
@@ -617,7 +617,7 @@
   flex: 0 0 auto;
   border-radius: var(--radius-sm, 10px);
   background: #fff;
-  border: 1px solid var(--line, #e9e3d9);
+  border: 1px solid var(--line, #e4e4e7);
 }
 
 .logo-placeholder {
@@ -627,7 +627,7 @@
   height: 72px;
   flex: 0 0 auto;
   border-radius: var(--radius-sm, 10px);
-  background: var(--primary, #0f5f58);
+  background: var(--primary, #b8461a);
   color: var(--on-primary, #fff);
   font-size: 15px;
   font-weight: 800;
@@ -651,16 +651,16 @@
   min-height: 36px;
   padding-inline: 14px;
   border-radius: var(--radius-sm, 10px);
-  border: 1px solid var(--line, #e9e3d9);
+  border: 1px solid var(--line, #e4e4e7);
   background: var(--surface, #fff);
-  color: var(--ink, #16201e);
+  color: var(--ink, #18181b);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .logo-actions .btn-sm:hover {
-  background: var(--primary-tint, rgba(15, 95, 88, 0.1));
+  background: var(--primary-tint, rgba(184, 70, 26, 0.1));
 }
 
 .logo-actions .field-hint {

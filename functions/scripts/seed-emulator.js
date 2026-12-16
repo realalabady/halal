@@ -94,8 +94,8 @@ async function main() {
 
   // --- منتجات ---
   const products = [
-    { id: "prod-1", name: "خروف نعيمي", price: 1800, stock: 10 },
-    { id: "prod-2", name: "خروف حري", price: 95, stock: 10 },
+    { id: "prod-1", name: "آيفون 16 برو", price: 4899, stock: 10 },
+    { id: "prod-2", name: "ساعة أبل Series 10", price: 95, stock: 10 },
   ];
   for (const p of products) {
     await db.doc(`stores/${STORE}/products/${p.id}`).set({
@@ -103,7 +103,7 @@ async function main() {
       description: "منتج اختبار",
       price: p.price,
       stock: p.stock,
-      category: "أغنام",
+      category: "جوالات",
       images: [],
       featured: true,
       createdAt: admin.firestore.FieldValue.serverTimestamp(),

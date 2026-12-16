@@ -10,7 +10,7 @@
   margin: 0 auto;
   background: #fff;
   border-radius: 24px;
-  box-shadow: var(--shadow-lg, 0 12px 40px rgba(22, 32, 30, 0.08));
+  box-shadow: var(--shadow-lg, 0 12px 40px rgba(24, 24, 27, 0.08));
   padding: 48px 32px;
   text-align: center;
 }
@@ -24,13 +24,13 @@
 }
 
 .confirmation-icon {
-  color: var(--success, #0f5f58);
+  color: var(--success, #b8461a);
   margin-bottom: 16px;
 }
 
 .confirmation-card h1 {
   font-size: 26px;
-  color: var(--dark, #16201e);
+  color: var(--dark, #18181b);
   margin-bottom: 8px;
 }
 
@@ -65,7 +65,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--dark, #16201e);
+  color: var(--dark, #18181b);
   margin-bottom: 12px;
 }
 

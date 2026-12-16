@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product, CartItem, User } from "../types";
+import { BRAND } from "../constants/brand";
 
 export interface StoreInfo {
   storeName: string;
@@ -72,7 +73,7 @@ export const DEFAULT_BUSINESS_INFO: BusinessInfo = {
 };
 
 export const DEFAULT_STORE_INFO: StoreInfo = {
-  storeName: "حلال",
+  storeName: BRAND.nameAr,
   storeEmail: "",
   storePhone: "",
   storeAddress: "",

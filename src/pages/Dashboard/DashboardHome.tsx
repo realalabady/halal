@@ -265,7 +265,7 @@ const DashboardHome: React.FC = () => {
                     <span
                       style={{
                         fontSize: "11px",
-                        color: "#5e6a67",
+                        color: "#5f5f68",
                         marginTop: "6px",
                         display: "block",
                       }}

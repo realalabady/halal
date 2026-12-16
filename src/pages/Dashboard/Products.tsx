@@ -746,7 +746,7 @@ const Products: React.FC = () => {
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="مثال: نعيمي حساوي"
+                      placeholder="مثال: آيفون 16 برو 256 جيجا"
                       value={formData.brand}
                       onChange={(e) =>
                         setFormData({ ...formData, brand: e.target.value })

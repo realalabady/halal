@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * يزرع كتالوج الذبائح في متجر واحد:
+ * يزرع كتالوج المتجر — الذبائح والأجهزة (جوالات وساعات ذكية) — في متجر واحد:
  *
  *   stores/{storeId}/products/{autoId}
  *
- * البيانات في functions/scripts/data/sheep-products.js — عدّلها هناك لا هنا.
+ * البيانات في functions/scripts/data/sheep-products.json و device-products.js
+ * — عدّلها هناك لا هنا.
  *
  * الاستخدام:
  *   node functions/scripts/seed-products.js <storeId> [plan|apply|replace]
@@ -12,6 +13,8 @@
  *   plan     (الافتراضي) لا يكتب شيئاً، يطبع ما سيحدث فقط.
  *   apply    يضيف المنتجات الناقصة ويتخطى ما سبق زرعه (المطابقة بحقل slug).
  *   replace  يحذف كل منتج سبق زرعه بنفس الـ slug ثم يعيد كتابته من جديد.
+ *   reset    يحذف كل منتجات المتجر وكل أقسامه (أياً كان مصدرها) ثم يكتب
+ *            الكتالوج والأقسام من جديد. حذف نهائي — شغّل plan قبله.
  *
  * الوضع كلمة مجرّدة لا راية (--plan): npm يبتلع الرايات حتى بعد `--`،
  * فتصير راية ضائعة عملية كتابة غير مقصودة. الافتراضي هو الخيار الآمن.
@@ -21,35 +24,43 @@
  */
 
 const admin = require("firebase-admin");
-const { products } = require("./data/sheep-products");
+const devices = require("./data/device-products");
+const sheep = require("./data/sheep-products");
+
+const products = [...sheep.products, ...devices.products];
+const CATEGORIES = [sheep.CATEGORY, ...devices.CATEGORIES];
 
 const [storeId, modeArg] = process.argv.slice(2);
 const mode = modeArg || "plan";
 
 if (!storeId || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(storeId)) {
   console.error(
-    "Usage: node seed-products.js <storeId> [plan|apply|replace]\n" +
+    "Usage: node seed-products.js <storeId> [plan|apply|replace|reset]\n" +
       "storeId must be a slug: lowercase letters, digits and dashes.",
   );
   process.exit(1);
 }
-if (!["plan", "apply", "replace"].includes(mode)) {
-  console.error(`وضع غير معروف: ${mode}. المتاح: plan | apply | replace`);
+if (!["plan", "apply", "replace", "reset"].includes(mode)) {
+  console.error(`وضع غير معروف: ${mode}. المتاح: plan | apply | replace | reset`);
   process.exit(1);
 }
 
-// معرّف المشروع: من البيئة، وإلا من .env (VITE_FIREBASE_PROJECT_ID) — بدونه
-// يفشل Firestore برسالة "Unable to detect a Project Id" غير مفهومة.
+// معرّف المشروع: من البيئة، وإلا من .env.local أو .env (VITE_FIREBASE_PROJECT_ID)
+// — بدونه يفشل Firestore برسالة "Unable to detect a Project Id" غير مفهومة.
 function projectIdFromEnvFile() {
-  try {
-    const env = require("fs").readFileSync(
-      require("path").join(__dirname, "../../.env"),
-      "utf8",
-    );
-    return (env.match(/^VITE_FIREBASE_PROJECT_ID=(.+)$/m) || [])[1]?.trim();
-  } catch {
-    return undefined;
+  for (const name of [".env.local", ".env"]) {
+    try {
+      const env = require("fs").readFileSync(
+        require("path").join(__dirname, "../..", name),
+        "utf8",
+      );
+      const id = (env.match(/^VITE_FIREBASE_PROJECT_ID=(.+)$/m) || [])[1]?.trim();
+      if (id) return id;
+    } catch {
+      // الملف غير موجود — جرّب التالي
+    }
   }
+  return undefined;
 }
 
 admin.initializeApp({
@@ -62,6 +73,7 @@ admin.initializeApp({
 
 const db = admin.firestore();
 const productsCol = db.collection(`stores/${storeId}/products`);
+const categoriesCol = db.collection(`stores/${storeId}/categories`);
 
 function assertCatalogSane() {
   const slugs = new Set();
@@ -90,12 +102,15 @@ async function main() {
   // المطابقة بالـ slug: هي المعرّف الثابت للمنتج المزروع، بخلاف معرّف المستند.
   const existing = new Map();
   const snap = await productsCol.get();
+  const catSnap = await categoriesCol.get();
   snap.forEach((doc) => {
     const slug = doc.data().slug;
     if (slug) existing.set(slug, doc.id);
   });
 
-  const toWrite = products.filter((p) => mode === "replace" || !existing.has(p.slug));
+  const toWrite = products.filter(
+    (p) => mode === "replace" || mode === "reset" || !existing.has(p.slug),
+  );
   const skipped = products.length - toWrite.length;
 
   console.log(`المتجر: stores/${storeId}`);
@@ -108,7 +123,17 @@ async function main() {
       " ريال",
   );
 
+  console.log(`منتجات المتجر الحالية: ${snap.size} | أقسامه الحالية: ${catSnap.size}`);
+
   if (mode === "plan") {
+    console.log("\nفي وضع reset سيُحذف نهائياً:");
+    snap.forEach((doc) => {
+      const d = doc.data();
+      console.log(`  [منتج] ${doc.id}  ${d.slug || "-"}  ${d.name}`);
+    });
+    catSnap.forEach((doc) => console.log(`  [قسم] ${doc.id}  ${doc.data().name}`));
+    console.log("وسيُكتب من الأقسام: " + CATEGORIES.map((c) => `${c.id} (${c.name})`).join("، "));
+    console.log("");
     for (const p of products) {
       const state = existing.has(p.slug) ? "موجود" : "جديد";
       console.log(
@@ -121,7 +146,17 @@ async function main() {
 
   const batch = db.batch();
   let deleted = 0;
-  if (mode === "replace") {
+  if (mode === "reset") {
+    snap.forEach((doc) => {
+      batch.delete(doc.ref);
+      deleted++;
+    });
+    catSnap.forEach((doc) => batch.delete(doc.ref));
+    const now = admin.firestore.Timestamp.now();
+    for (const { id, ...c } of CATEGORIES) {
+      batch.set(categoriesCol.doc(id), { ...c, image: "", createdAt: now, updatedAt: now });
+    }
+  } else if (mode === "replace") {
     for (const p of products) {
       const id = existing.get(p.slug);
       if (id) {
@@ -141,6 +176,9 @@ async function main() {
 
   await batch.commit();
   console.log(`\nتم: حُذف ${deleted}، كُتب ${toWrite.length}.`);
+  if (mode === "reset") {
+    console.log(`الأقسام: حُذف ${catSnap.size}، كُتب ${CATEGORIES.length}.`);
+  }
 }
 
 main().catch((e) => {

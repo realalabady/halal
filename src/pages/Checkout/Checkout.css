@@ -260,7 +260,7 @@
 
 .tamara-details h4 {
   margin-bottom: 1rem;
-  color: #2a3634;
+  color: #27272a;
   font-size: 1.1rem;
 }
 
@@ -280,24 +280,24 @@
   background: white;
   border-radius: 8px;
   min-width: 100px;
-  box-shadow: 0 2px 4px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 4px rgba(24, 24, 27, 0.06);
 }
 
 .tamara-installments .label {
   font-size: 0.85rem;
-  color: #5e6a67;
+  color: #5f5f68;
   margin-bottom: 0.25rem;
 }
 
 .tamara-installments .amount {
   font-size: 1rem;
   font-weight: 600;
-  color: #2a3634;
+  color: #27272a;
 }
 
 .tamara-note {
   font-size: 0.9rem;
-  color: #5e6a67;
+  color: #5f5f68;
   margin-bottom: 1rem;
 }
 
@@ -316,7 +316,7 @@
 
 .emkan-details h4 {
   margin-bottom: 1rem;
-  color: #2a3634;
+  color: #27272a;
   font-size: 1.1rem;
 }
 
@@ -336,24 +336,24 @@
   background: white;
   border-radius: 8px;
   min-width: 90px;
-  box-shadow: 0 2px 4px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 4px rgba(24, 24, 27, 0.06);
 }
 
 .emkan-installments .label {
   font-size: 0.85rem;
-  color: #5e6a67;
+  color: #5f5f68;
   margin-bottom: 0.25rem;
 }
 
 .emkan-installments .amount {
   font-size: 1rem;
   font-weight: 600;
-  color: #2a3634;
+  color: #27272a;
 }
 
 .emkan-note {
   font-size: 0.9rem;
-  color: #5e6a67;
+  color: #5f5f68;
   line-height: 1.7;
 }
 
@@ -421,7 +421,7 @@
 
 .tabby-details h4 {
   margin-bottom: 1rem;
-  color: #16201e;
+  color: #18181b;
   font-size: 1.15rem;
   font-weight: 600;
 }
@@ -454,7 +454,7 @@
 
 .tabby-installments .label {
   font-size: 0.75rem;
-  color: #5e6a67;
+  color: #5f5f68;
   margin-bottom: 0.3rem;
   font-weight: 500;
 }
@@ -467,7 +467,7 @@
 
 .tabby-note {
   font-size: 0.85rem;
-  color: #5e6a67;
+  color: #5f5f68;
   margin-bottom: 1rem;
   padding: 0.5rem 1rem;
   background: rgba(29, 209, 161, 0.08);
@@ -529,7 +529,7 @@
 
 .payment-success-badge span {
   font-weight: 600;
-  color: #0f5f58;
+  color: #b8461a;
   font-size: 1.1rem;
 }
 

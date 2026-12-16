@@ -5,6 +5,7 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../../config/firebase";
 import { useStore } from "../../store/useStore";
 import "../Login/Login.css";
+import { BRAND } from "../../constants/brand";
 
 const ForgotPassword: React.FC = () => {
   const { storeInfo } = useStore();
@@ -41,7 +42,7 @@ const ForgotPassword: React.FC = () => {
         <div className="login-box">
           <div className="login-header">
             <Link to="/" className="login-logo">
-              <span className="logo-text">{storeInfo.storeName || "حلال"}</span>
+              <span className="logo-text">{storeInfo.storeName || BRAND.nameAr}</span>
             </Link>
             <h1>استعادة كلمة المرور</h1>
             <p>أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور</p>

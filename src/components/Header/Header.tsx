@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { useStore } from "../../store/useStore";
 import "./Header.css";
+import { BRAND } from "../../constants/brand";
+import BrandMark from "../BrandMark/BrandMark";
 
 const navLinks = [
   { to: "/", label: "الرئيسية" },
@@ -27,7 +29,7 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
 
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
-  const storeName = storeInfo.storeName || "حلال";
+  const storeName = storeInfo.storeName || BRAND.nameAr;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +54,7 @@ const Header: React.FC = () => {
               <div className="header-contact" />
             )}
             <div className="header-promo">
-              توصيل مجاني داخل المدينة للطلبات فوق 500 ريال
+              ذبائح طازجة يومياً · أجهزة أصلية بضمان الوكيل · تقسيط بدون فوائد
             </div>
             <div className="header-links">
               {user ? (
@@ -91,6 +93,7 @@ const Header: React.FC = () => {
 
             {/* Logo */}
             <Link to="/" className="logo" aria-label={storeName}>
+              <BrandMark size={34} className="logo-mark" />
               <span className="logo-text">{storeName}</span>
             </Link>
 

@@ -28,7 +28,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.paymobAdapter = exports.fromCents = exports.toCents = void 0;
 exports.parseIntegrationIds = parseIntegrationIds;
 exports.splitName = splitName;
+exports.toE164Saudi = toE164Saudi;
 exports.keyMatchesEnvironment = keyMatchesEnvironment;
+exports.detectSubMethod = detectSubMethod;
 exports.mapInquiryState = mapInquiryState;
 const gatewayHttp_1 = require("./gatewayHttp");
 const gatewayTypes_1 = require("./gatewayTypes");
@@ -63,6 +65,29 @@ function splitName(fullName) {
     // حدّ Paymob ٥٠ حرفاً لكل حقل.
     return { firstName: firstName.slice(0, 50), lastName: lastName.slice(0, 50) };
 }
+/**
+ * الجوال بصيغة E.164 (‎+9665…‎).
+ *
+ * normalizeSaudiMobile في paymentGatewayApi.ts تُخرج الصيغة المحلّية
+ * (05…) لأن البوابات الأخرى تطلبها، وأمثلة Paymob كلّها برمز الدولة
+ * (‎+201010101010‎). مزوّدو التقسيط داخل Paymob يطابقون الرقم بالمشتري
+ * عندهم، ورقم بلا رمز دولة يفشل ذلك المطابقة بصمت: لا رسالة خطأ، فقط
+ * طريقة دفع لا تظهر. التحويل هنا ولا يمسّ المُسوّي المشترك.
+ */
+function toE164Saudi(mobile) {
+    const digits = (mobile || "").replace(/\D/g, "");
+    if (!digits)
+        return "";
+    if (digits.startsWith("00966"))
+        return `+${digits.slice(2)}`;
+    if (digits.startsWith("966"))
+        return `+${digits}`;
+    if (digits.startsWith("0"))
+        return `+966${digits.slice(1)}`;
+    if (digits.startsWith("5") && digits.length === 9)
+        return `+966${digits}`;
+    return `+${digits}`;
+}
 /** هل بادئة المفتاح تطابق البيئة المختارة؟ فراغ البادئة يُقبل (مفاتيح قديمة). */
 function keyMatchesEnvironment(key, environment) {
     const value = (key || "").trim();
@@ -71,6 +96,30 @@ function keyMatchesEnvironment(key, environment) {
     return environment === "production"
         ? value.includes("_live_")
         : value.includes("_test_");
+}
+/**
+ * أي مزوّد تقسيط وراء Paymob، إن وُجد.
+ *
+ * Paymob وسيط: المشتري قد يدفع بتمارا أو تابي من داخل صفحتها، فيبقى
+ * gateway عندنا "paymob" وتضيع "٣ دفعات" من الفاتورة. الحقول التي قد
+ * تحمل الاسم ثلاثة ولا توثّق قيمها لهذه الطرق، فنبحث في الثلاثة عن اسم
+ * نعرفه ونتجاهل ما عداه — بطاقة أو محفظة تُرجع undefined، وهو الصحيح.
+ */
+function detectSubMethod(txn) {
+    var _a, _b;
+    const candidates = [
+        (_a = txn === null || txn === void 0 ? void 0 : txn.source_data) === null || _a === void 0 ? void 0 : _a.type,
+        (_b = txn === null || txn === void 0 ? void 0 : txn.source_data) === null || _b === void 0 ? void 0 : _b.sub_type,
+        txn === null || txn === void 0 ? void 0 : txn.payment_method,
+    ];
+    for (const candidate of candidates) {
+        const value = (candidate || "").toLowerCase();
+        if (value.includes("tamara"))
+            return "tamara";
+        if (value.includes("tabby"))
+            return "tabby";
+    }
+    return undefined;
 }
 /**
  * يُسوّي معاملة Paymob إلى حالتنا.
@@ -228,7 +277,7 @@ exports.paymobAdapter = {
                 first_name: firstName,
                 last_name: lastName,
                 email: input.customer.email,
-                phone_number: input.customer.mobile,
+                phone_number: toE164Saudi(input.customer.mobile),
                 street: input.address.street || "NA",
                 building: input.address.building || "NA",
                 city: input.address.city || "NA",
@@ -284,6 +333,7 @@ exports.paymobAdapter = {
         return {
             state: mapInquiryState(txn),
             providerCode: (txn === null || txn === void 0 ? void 0 : txn.txn_response_code) || ((_a = txn === null || txn === void 0 ? void 0 : txn.data) === null || _a === void 0 ? void 0 : _a.message),
+            subMethod: detectSubMethod(txn),
             amount: typeof cents === "number" ? (0, exports.fromCents)(cents) : undefined,
             raw: {
                 id: txn === null || txn === void 0 ? void 0 : txn.id,

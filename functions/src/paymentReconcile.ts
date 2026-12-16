@@ -234,6 +234,7 @@ export async function reconcileGatewayPayment(
         gatewayRef: orderRef,
         gatewayProviderRef: pending.providerRef || null,
         gatewayStatusCode: status.providerCode || null,
+        gatewaySubMethod: status.subMethod || null,
         ...(stockShortfall ? { stockShortfall: true } : {}),
         createdAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp(),

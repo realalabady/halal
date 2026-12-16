@@ -48,7 +48,7 @@
   padding: 20px;
   display: flex;
   gap: 15px;
-  box-shadow: 0 2px 8px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
 }
 
 .card-icon {
@@ -102,7 +102,7 @@
   border-radius: 12px;
   padding: 25px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 8px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
 }
 
 .section-header {

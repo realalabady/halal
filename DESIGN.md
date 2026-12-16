@@ -1,18 +1,25 @@
-# Design System: Halal - Arabic Livestock (Sheep) Store
+# Design System: نبض (NABD) - Arabic Smartphone & Smartwatch Store
 
-> RTL-first (Arabic primary, `dir="rtl"`). Trust-first livestock retail.
-> This file is the single source of truth for the visual redesign. Values are
+> RTL-first (Arabic primary, `dir="rtl"`). Trust-first device retail: phones (iPhone, Galaxy, Pixel) and Apple Watch.
+> This file is the single source of truth for the visual system. Values are
 > exact; adapt component code to these tokens rather than inventing new ones.
+
+## 0. Brand
+
+- **Name:** نبض / NABD ("pulse") — the heartbeat a watch reads and the always-on phone in your hand.
+- **Mark:** a soft squircle (phone screen / watch face) cut by a single pulse line, with a small crown notch on the edge. Component: `src/components/BrandMark/BrandMark.tsx`; favicon: `public/favicon.svg`. Same geometry everywhere, never redrawn.
+- **Lockup:** mark + Arabic wordmark (Tajawal 800, tracking -0.02em), mark on the inline-start side.
+- **Voice:** concrete and calm. Say what is true (أصلي، مختوم، ضمان الوكيل، 7 أيام استبدال)، no superlatives.
+- **Default name** lives in `src/constants/brand.ts`; the live store name comes from Firestore `storeInfo.storeName` (Dashboard → Settings).
 
 ## 1. Visual Theme & Atmosphere
 
 A calm, confident, **"daily-app balanced"** storefront (Density 4) with **offset
-asymmetric** composition (Variance 7) and **fluid spring-physics** motion
-(Motion 4). The mood is *grounded, trust-first premium*: generous whitespace, one
-decisive accent, real farm and flock photography doing the heavy lifting, zero
-visual noise. Deliberately NOT the beige + brass + espresso palette that every
-artisan-goods site defaults to — the jade accent carries the halal
-signal without sliding into the usual flat "islamic green". Expensive through restraint, not decoration.
+asymmetric** composition (Variance 8) and **fluid spring-physics** motion
+(Motion 6). The mood is *precise hardware retail*: cool zinc neutrals, one warm
+signal accent, real device photography doing the heavy lifting. The home hero is a
+dark "stage" where the device is the light source; everything below returns to the
+light canvas. Expensive through restraint, not decoration.
 
 Supports light and dark. Light is the default retail canvas; dark is a true
 theme (not inverted grays), stamped via `:root[data-theme="dark"]`.
@@ -20,25 +27,26 @@ theme (not inverted grays), stamped via `:root[data-theme="dark"]`.
 ## 2. Color Palette & Roles
 
 **Light (default)**
-- **Sand** (`#f8f6f2`) - Primary page canvas
+- **Zinc Canvas** (`#f4f4f5`) - Primary page canvas
 - **Pure Surface** (`#FFFFFF`) - Cards, product tiles, sheets
-- **Ink** (`#16201e`) - Primary text (never `#000`)
-- **Graphite** (`#5e6a67`) - Secondary text, metadata, prices-strikethrough
-- **Hairline** (`#e9e3d9`) - 1px borders, dividers
-- **Halal Jade** (`#0f5f58`) - SINGLE accent: CTAs, active nav, focus rings, active chips. White on this fill measures 7.6:1 (AAA).
-- **On-Accent** (`--on-primary`, `#FFFFFF`) - the ONLY text/icon color allowed on a `--primary` fill. Never hardcode `#fff` against the accent.
-- **Success** reuses Halal Jade - in-stock / order-confirmed only (semantic, not decorative)
+- **Ink** (`#18181b`) - Primary text (never `#000`)
+- **Graphite** (`#5f5f68`) - Secondary text, metadata, prices-strikethrough
+- **Hairline** (`#e4e4e7`) - 1px borders, dividers
+- **Signal Orange** (`#b8461a`) - SINGLE accent: CTAs, active nav, focus rings, active chips. White on this fill measures ~5.3:1 (AA).
+- **On-Accent** (`--on-primary`, `#FFFFFF`) - the ONLY text/icon color allowed on a `--primary` fill.
+- **Stage** (`#111113`) - Home hero only: dark stage with a faint orange radial glow from the text side.
+- Status colors (delivered green, pending amber) are semantic only, never decorative.
 
 **Dark**
-- **Deep Jade** (`#0d1413`) - Page canvas (not pure black)
-- **Slate Surface** (`#16201e`) - Cards
-- **Sand Text** (`#eff3f1`) - Primary text
-- **Ash** (`#9aa6a3`) - Secondary text
-- **Hairline Dark** (`rgba(239,243,241,0.10)`)
-- **Halal Jade** lifts to `#5ec9b4`, and `--on-primary` flips to ink `#06211d` so accent fills stay legible
+- **Deep Zinc** (`#0e0e10`) - Page canvas (not pure black)
+- **Zinc Surface** (`#18181b`) - Cards
+- **Light Text** (`#f4f4f5`) - Primary text
+- **Ash** (`#a1a1aa`) - Secondary text
+- **Hairline Dark** (`rgba(244,244,245,0.10)`)
+- **Signal Orange** lifts to `#ec8a5f`, and `--on-primary` flips to `#2a1208` so accent fills stay legible
 
 Rules: max **1** accent. No purple/blue neon, no gradient text, no oversaturation.
-One palette throughout — no warm/cool gray drift.
+One palette throughout — cool zinc only, no warm-gray drift.
 
 ## 3. Typography Rules
 
@@ -48,19 +56,19 @@ Arabic-capable type. Numerals (prices) use a mono for tabular alignment.
 - **Display (Arabic):** `Tajawal` 700/800 — track-tight, weight-driven hierarchy, restrained scale via `clamp(1.6rem, 4vw, 3rem)`
 - **Body (Arabic):** `IBM Plex Sans Arabic` 400/500 — leading `1.75`, comfortable measure (~60–65 Arabic chars)
 - **Numerals / Mono:** `Geist Mono` (tabular-nums) — prices, order IDs, quantities, timestamps
-- **Latin fallback:** `Geist` for any Latin words (brand names, "SAR", model numbers)
+- **Latin:** `Geist` for model names and spec chips ("Apple Watch Series 10", "256GB"); `Geist Mono` for step indices and numerals. Both loaded in `index.html`.
 - **Banned:** `Inter`, `Times/Georgia/Garamond`, generic system serif. No serif anywhere in this UI.
 
 Prices always `font-variant-numeric: tabular-nums;` so columns align.
 
 ## 4. Component Stylings
 
-- **Buttons:** Flat, no outer glow. Primary = Halal Jade fill with `--on-primary` label, `border-radius: 10px`, tactile `translateY(1px)` on `:active`. Secondary = ghost with Hairline border. Min height `44px`. One primary CTA per view.
+- **Buttons:** Flat, no outer glow. Primary = Signal Orange fill with `--on-primary` label, `border-radius: 10px`, tactile `translateY(1px)` on `:active`. Secondary = ghost with Hairline border. Min height `44px`. One primary CTA per view.
 - **Product cards:** Pure Surface, `border-radius: 20px`, `1px Hairline` border, **diffused** shadow `0 1px 2px rgba(28,28,30,.04), 0 8px 24px -12px rgba(28,28,30,.10)`. Image top, generous internal padding (`16px`), price in mono, one-line title clamp. Hover: lift `-4px` + shadow deepen (spring). No borders *and* heavy shadow both — pick elevation intent.
-- **Inputs (checkout/forms):** Label above, `12px` radius, `1px Hairline`, focus ring = 2px Halal Jade. Error text below in a muted red, never shouting. Keep the existing RTL field layout.
+- **Inputs (checkout/forms):** Label above, `12px` radius, `1px Hairline`, focus ring = 2px Signal Orange. Error text below in a muted red, never shouting. Keep the existing RTL field layout.
 - **Loaders:** Skeleton shimmer matching the exact card/list dimensions. Kill circular spinners on page/list loads.
 - **Empty states:** Composed — a line-art glyph + one calm sentence + one action (e.g. empty cart → "ابدأ التسوق"). Not bare "لا يوجد".
-- **Badges:** Sale/new as small pill chips, Halal Jade text on `--primary-tint` `rgba(15,95,88,.10)`.
+- **Badges:** Sale/new as small pill chips, Signal Orange text on `--primary-tint` `rgba(184,70,26,.10)`.
 
 ## 5. Layout Principles
 

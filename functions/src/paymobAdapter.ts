@@ -78,6 +78,25 @@ export function splitName(fullName: string): {
   return { firstName: firstName.slice(0, 50), lastName: lastName.slice(0, 50) };
 }
 
+/**
+ * الجوال بصيغة E.164 (‎+9665…‎).
+ *
+ * normalizeSaudiMobile في paymentGatewayApi.ts تُخرج الصيغة المحلّية
+ * (05…) لأن البوابات الأخرى تطلبها، وأمثلة Paymob كلّها برمز الدولة
+ * (‎+201010101010‎). مزوّدو التقسيط داخل Paymob يطابقون الرقم بالمشتري
+ * عندهم، ورقم بلا رمز دولة يفشل ذلك المطابقة بصمت: لا رسالة خطأ، فقط
+ * طريقة دفع لا تظهر. التحويل هنا ولا يمسّ المُسوّي المشترك.
+ */
+export function toE164Saudi(mobile: string): string {
+  const digits = (mobile || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("00966")) return `+${digits.slice(2)}`;
+  if (digits.startsWith("966")) return `+${digits}`;
+  if (digits.startsWith("0")) return `+966${digits.slice(1)}`;
+  if (digits.startsWith("5") && digits.length === 9) return `+966${digits}`;
+  return `+${digits}`;
+}
+
 /** هل بادئة المفتاح تطابق البيئة المختارة؟ فراغ البادئة يُقبل (مفاتيح قديمة). */
 export function keyMatchesEnvironment(
   key: string | undefined,
@@ -111,7 +130,33 @@ interface InquiryResponse {
   error_occured?: boolean;
   amount_cents?: number;
   txn_response_code?: string;
+  payment_method?: string;
+  source_data?: { type?: string; sub_type?: string };
   data?: { message?: string };
+}
+
+/**
+ * أي مزوّد تقسيط وراء Paymob، إن وُجد.
+ *
+ * Paymob وسيط: المشتري قد يدفع بتمارا أو تابي من داخل صفحتها، فيبقى
+ * gateway عندنا "paymob" وتضيع "٣ دفعات" من الفاتورة. الحقول التي قد
+ * تحمل الاسم ثلاثة ولا توثّق قيمها لهذه الطرق، فنبحث في الثلاثة عن اسم
+ * نعرفه ونتجاهل ما عداه — بطاقة أو محفظة تُرجع undefined، وهو الصحيح.
+ */
+export function detectSubMethod(
+  txn: InquiryResponse | null | undefined,
+): string | undefined {
+  const candidates = [
+    txn?.source_data?.type,
+    txn?.source_data?.sub_type,
+    txn?.payment_method,
+  ];
+  for (const candidate of candidates) {
+    const value = (candidate || "").toLowerCase();
+    if (value.includes("tamara")) return "tamara";
+    if (value.includes("tabby")) return "tabby";
+  }
+  return undefined;
 }
 
 /**
@@ -287,7 +332,7 @@ export const paymobAdapter: GatewayAdapter = {
         first_name: firstName,
         last_name: lastName,
         email: input.customer.email,
-        phone_number: input.customer.mobile,
+        phone_number: toE164Saudi(input.customer.mobile),
         street: input.address.street || "NA",
         building: input.address.building || "NA",
         city: input.address.city || "NA",
@@ -355,6 +400,7 @@ export const paymobAdapter: GatewayAdapter = {
     return {
       state: mapInquiryState(txn),
       providerCode: txn?.txn_response_code || txn?.data?.message,
+      subMethod: detectSubMethod(txn),
       amount: typeof cents === "number" ? fromCents(cents) : undefined,
       raw: {
         id: txn?.id,

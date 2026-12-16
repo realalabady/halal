@@ -16,7 +16,7 @@
   border-radius: 12px;
   padding: 25px;
   height: fit-content;
-  box-shadow: 0 2px 10px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06);
 }
 
 .user-info {
@@ -100,7 +100,7 @@
 .content-card {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06);
   overflow: hidden;
 }
 
@@ -301,7 +301,7 @@
 }
 
 .order-card:hover {
-  box-shadow: 0 4px 12px rgba(22, 32, 30, 0.08);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.08);
 }
 
 .order-header {
@@ -592,7 +592,7 @@
   display: flex;
   justify-content: flex-end;
   padding: 12px 20px 16px;
-  border-top: 1px solid var(--line, #e9e3d9);
+  border-top: 1px solid var(--line, #e4e4e7);
 }
 
 .order-invoice-link {
@@ -602,14 +602,14 @@
   min-height: 36px;
   padding-inline: 14px;
   border-radius: var(--radius-sm, 10px);
-  border: 1px solid var(--line, #e9e3d9);
+  border: 1px solid var(--line, #e4e4e7);
   background: var(--surface, #fff);
-  color: var(--primary, #0f5f58);
+  color: var(--primary, #b8461a);
   font-size: 13px;
   font-weight: 700;
   transition: background-color 0.15s ease;
 }
 
 .order-invoice-link:hover {
-  background: var(--primary-tint, rgba(15, 95, 88, 0.1));
+  background: var(--primary-tint, rgba(184, 70, 26, 0.1));
 }

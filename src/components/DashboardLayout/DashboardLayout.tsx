@@ -22,6 +22,7 @@ import { useStore } from "../../store/useStore";
 import { subscribeToOrders } from "../../services/firestore";
 import type { FirestoreOrder } from "../../services/firestore";
 import "./DashboardLayout.css";
+import { BRAND } from "../../constants/brand";
 
 const menuItems = [
   {
@@ -167,7 +168,7 @@ const DashboardLayout: React.FC = () => {
         <div className="sidebar-header">
           <Link to="/" className="sidebar-logo">
             <span className="sidebar-logo-text">
-              {storeInfo.storeName || "حلال"}
+              {storeInfo.storeName || BRAND.nameAr}
             </span>
             <span className="logo-sub">لوحة التحكم</span>
           </Link>

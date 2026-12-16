@@ -45,7 +45,7 @@ class ErrorBoundary extends React.Component<
             direction: "rtl",
             textAlign: "center",
             padding: "20px",
-            background: "#fbfaf7",
+            background: "#fafafa",
           }}
         >
           <div
@@ -61,7 +61,7 @@ class ErrorBoundary extends React.Component<
             <h1
               style={{
                 fontSize: "24px",
-                color: "#16201e",
+                color: "#18181b",
                 marginBottom: "12px",
               }}
             >
@@ -69,7 +69,7 @@ class ErrorBoundary extends React.Component<
             </h1>
             <p
               style={{
-                color: "#5e6a67",
+                color: "#5f5f68",
                 marginBottom: "24px",
                 lineHeight: 1.6,
               }}

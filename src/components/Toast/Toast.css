@@ -18,10 +18,10 @@
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--surface, #ffffff);
-  box-shadow: var(--shadow-md, 0 4px 16px rgba(22, 32, 30, 0.08));
-  border: 1px solid var(--line, #e9e3d9);
-  border-inline-start: 4px solid var(--mid, #a2aaa6);
-  color: var(--ink, #16201e);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(24, 24, 27, 0.08));
+  border: 1px solid var(--line, #e4e4e7);
+  border-inline-start: 4px solid var(--mid, #a1a1aa);
+  color: var(--ink, #18181b);
   font-size: 14px;
   font-weight: 500;
   pointer-events: auto;
@@ -50,14 +50,14 @@
 }
 
 .toast-close:hover {
-  background: rgba(22, 32, 30, 0.06);
+  background: rgba(24, 24, 27, 0.06);
 }
 
 .toast-success {
-  border-inline-start-color: var(--success, #0f5f58);
+  border-inline-start-color: var(--success, #b8461a);
 }
 .toast-success .toast-icon {
-  color: var(--success, #0f5f58);
+  color: var(--success, #b8461a);
 }
 
 .toast-error {

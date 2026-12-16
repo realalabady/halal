@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Shield, Truck, Headphones, Scale, Sprout, ScrollText } from "lucide-react";
+import { Shield, Truck, Headphones, CreditCard, BadgeCheck, RefreshCcw } from "lucide-react";
 import { useStore } from "../../store/useStore";
 import { MEDIA } from "../../constants/media";
 import "./About.css";
@@ -14,7 +14,7 @@ const About: React.FC = () => {
       <section className="about-hero">
         <div className="container">
           <h1>من نحن</h1>
-          <p>{storeName} - أغنام من المربّي إلى بابك</p>
+          <p>{storeName} - جوالات وساعات ذكية أصلية، من الموزّع إلى يدك</p>
         </div>
       </section>
 
@@ -25,21 +25,21 @@ const About: React.FC = () => {
             <div className="story-content">
               <h2>قصتنا</h2>
               <p>
-                بدأ {storeName} من علاقة طويلة مع المربّين في المنطقة. كنا نشتري
-                لأهلنا ومعارفنا، ثم صار الطلب أكبر من أن يُدار بالهاتف، فبنينا
-                هذا المتجر.
+                بدأ {storeName} من سؤال يتكرر علينا: من أين أشتري جوالاً أصلياً
+                بسعر عادل، ومن يرد عليّ بعد الشراء؟ كنا نوفّر الأجهزة لأهلنا
+                ومعارفنا، ثم صار الطلب أكبر من أن يُدار بالرسائل، فبنينا هذا
+                المتجر.
               </p>
               <p>
-                نعاين القطيع بأنفسنا في المرعى، ونختار الرؤوس السليمة فقط، ثم
-                نذبحها على الطريقة الشرعية في مسلخ معتمد، ونوصلها مبرّدة إلى
-                بابك. لا وسطاء بيننا وبين المزرعة، ولذلك يبقى السعر قريباً من
-                سعر السوق.
+                نشتري من الموزّعين المعتمدين مباشرة، ونفحص كل جهاز قبل شحنه،
+                ونسلّمه مختوماً بفاتورته وضمان الوكيل. لا سوق موازية ولا أجهزة
+                مجدّدة تُباع على أنها جديدة، ولذلك تعرف بالضبط ما تدفع عليه.
               </p>
             </div>
             <div className="story-photo">
               <img
-                src={MEDIA.farm}
-                alt="مزرعة أغنام"
+                src={MEDIA.showroom}
+                alt="ساعات أبل على طاولة العرض"
                 loading="lazy"
                 width={900}
                 height={700}
@@ -56,38 +56,38 @@ const About: React.FC = () => {
           <div className="features-grid">
             <div className="feature-card">
               <div className="feature-icon">
-                <ScrollText size={32} aria-hidden="true" />
+                <BadgeCheck size={32} aria-hidden="true" />
               </div>
-              <h3>ذبح حلال</h3>
-              <p>كل رأس يُذبح بإشراف شرعي في مسلخ معتمد</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">
-                <Sprout size={32} aria-hidden="true" />
-              </div>
-              <h3>من المربّي مباشرة</h3>
-              <p>نشتري من المزرعة دون وسطاء، ونعاين القطيع بأنفسنا</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">
-                <Scale size={32} aria-hidden="true" />
-              </div>
-              <h3>وزن معتمد</h3>
-              <p>تدفع على الوزن الصافي بعد التنظيف، ويصلك كشف الوزن</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">
-                <Truck size={32} aria-hidden="true" />
-              </div>
-              <h3>توصيل مبرّد</h3>
-              <p>سلسلة تبريد كاملة من المسلخ حتى باب بيتك</p>
+              <h3>أصلي ومختوم</h3>
+              <p>أجهزة جديدة بفاتورة رسمية ورقم تسلسلي تتحقق منه</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">
                 <Shield size={32} aria-hidden="true" />
               </div>
-              <h3>فحص بيطري</h3>
-              <p>لا نبيع إلا الرؤوس السليمة، ونستبعد ما دون ذلك</p>
+              <h3>ضمان الوكيل</h3>
+              <p>صيانة وضمان في أي مركز خدمة معتمد داخل المملكة</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <CreditCard size={32} aria-hidden="true" />
+              </div>
+              <h3>تقسيط بدون فوائد</h3>
+              <p>قسّط مشترياتك مع تابي وتمارا على دفعات شهرية</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <Truck size={32} aria-hidden="true" />
+              </div>
+              <h3>شحن مؤمَّن</h3>
+              <p>يصل خلال 1 – 3 أيام لكل مناطق المملكة، مع رقم تتبّع</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">
+                <RefreshCcw size={32} aria-hidden="true" />
+              </div>
+              <h3>استبدال خلال 7 أيام</h3>
+              <p>إذا لم يناسبك الجهاز وهو بحالته الأصلية، نستبدله أو نرد المبلغ</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">
@@ -103,8 +103,8 @@ const About: React.FC = () => {
       {/* CTA Section */}
       <section className="about-cta">
         <div className="container">
-          <h2>جاهز تحجز رأسك؟</h2>
-          <p>اطّلع على المعروض اليوم واختر ما يناسب مناسبتك</p>
+          <h2>جاهز لجهازك الجديد؟</h2>
+          <p>تصفّح الجوالات والساعات المتوفرة واختر ما يناسبك</p>
           <div className="cta-buttons">
             <Link to="/products" className="btn btn-primary btn-lg">
               تصفح المنتجات

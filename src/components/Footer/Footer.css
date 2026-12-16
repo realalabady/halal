@@ -192,3 +192,9 @@
 .footer-legal a:hover {
   opacity: 1;
 }
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

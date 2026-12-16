@@ -8,6 +8,7 @@ import Invoice from "../../components/Invoice/Invoice";
 import { resolveInvoiceNumber } from "../../utils/invoice";
 import type { FirestoreOrder } from "../../services/firestore";
 import "./InvoiceView.css";
+import { BRAND } from "../../constants/brand";
 
 type LoadState = "loading" | "ready" | "denied" | "missing" | "error";
 
@@ -58,7 +59,7 @@ const InvoiceView: React.FC = () => {
   }, [orderId]);
 
   // عنوان المستند يصير اسم ملف PDF المقترح في مربّع الطباعة، فنجعله رقم
-  // الفاتورة بدل "حلال - بيع الأغنام والمواشي".
+  // الفاتورة بدل عنوان المتجر العام.
   useEffect(() => {
     if (!order) return;
     const previous = document.title;
@@ -111,7 +112,7 @@ const InvoiceView: React.FC = () => {
           <Invoice
             order={order}
             business={businessInfo}
-            storeName={storeInfo.storeName || "حلال"}
+            storeName={storeInfo.storeName || BRAND.nameAr}
             storePhone={storeInfo.storePhone}
             storeEmail={storeInfo.storeEmail}
           />

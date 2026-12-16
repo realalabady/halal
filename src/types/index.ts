@@ -46,6 +46,7 @@ export interface Product {
 
   // حقول إضافية للعرض
   brand?: string;
+  category?: string; // معرّف القسم: phones | watches (انظر constants/categories.ts)
   rating?: number;
   reviewCount?: number;
   features?: string[];

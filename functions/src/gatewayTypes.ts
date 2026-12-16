@@ -77,6 +77,12 @@ export interface GatewayStatusResult {
   state: GatewayPaymentState;
   /** رمز البوابة الأصلي، مثل MP00 */
   providerCode?: string;
+  /**
+   * الطريقة الفعلية داخل البوابة حين تكون البوابة وسيطاً: مشترٍ يدفع
+   * بتمارا عبر Paymob هو طلب تقسيط، لكن gateway يبقى "paymob". تُملأ
+   * بمعرّف مزوّد معروف فقط ("tamara" / "tabby")، وتبقى فارغة لغيره.
+   */
+  subMethod?: string;
   /** المبلغ كما تراه البوابة، للمطابقة مع إجمالي الطلب */
   amount?: number;
   raw?: unknown;

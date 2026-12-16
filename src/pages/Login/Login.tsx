@@ -15,6 +15,7 @@ import {
 } from '../../services/authOtp';
 import type { User } from '../../types';
 import './Login.css';
+import { BRAND } from "../../constants/brand";
 
 const OTP_LENGTH = 6;
 
@@ -254,7 +255,7 @@ const Login: React.FC = () => {
         <div className="login-box">
           <div className="login-header">
             <Link to="/" className="login-logo">
-              <span className="logo-text">{storeInfo.storeName || "حلال"}</span>
+              <span className="logo-text">{storeInfo.storeName || BRAND.nameAr}</span>
             </Link>
             {step === 'credentials' ? (
               <>

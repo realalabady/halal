@@ -69,7 +69,7 @@ const PageLoader: React.FC = () => (
       style={{
         width: "40px",
         height: "40px",
-        border: "3px solid #f0ece3",
+        border: "3px solid #ebebed",
         borderTop: "3px solid var(--primary)",
         borderRadius: "50%",
         animation: "spin 0.8s linear infinite",

@@ -69,7 +69,7 @@
   background: white;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 12px rgba(24, 24, 27, 0.06);
   margin-bottom: 16px;
 }
 
@@ -150,7 +150,7 @@
 
 .product-brand-tag {
   display: inline-block;
-  background: rgba(15, 95, 88, 0.1);
+  background: rgba(184, 70, 26, 0.1);
   color: var(--primary);
   padding: 4px 14px;
   border-radius: 20px;
@@ -496,7 +496,7 @@
 .product-tabs {
   background: white;
   border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 12px rgba(24, 24, 27, 0.06);
   overflow: hidden;
   margin-bottom: 50px;
 }

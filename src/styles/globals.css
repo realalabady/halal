@@ -2,42 +2,42 @@
 
 /* ============================================
    DESIGN SYSTEM TOKENS  (see /DESIGN.md)
-   Quiet-premium livestock retail. One decisive accent (Halal Jade).
+   Device retail (phones + watches). One decisive accent (Signal Orange).
    Light is default; dark is a true theme, not inverted grays.
    Legacy variable names are kept + mapped so existing pages don't break.
    ============================================ */
 :root {
-  /* Neutrals — warm sand canvas, true ink (never #000) */
-  --bg: #f8f6f2;
-  --bg-subtle: #f0ece3;
+  /* Neutrals — cool zinc canvas, true ink (never #000) */
+  --bg: #f4f4f5;
+  --bg-subtle: #ebebed;
   --surface: #ffffff;
-  --surface-2: #fdfcf9;
-  --ink: #16201e;
-  --ink-soft: #5e6a67;
-  --mid: #a2aaa6;
-  --line: #e9e3d9;
-  --line-strong: #d8d1c5;
+  --surface-2: #fafafa;
+  --ink: #18181b;
+  --ink-soft: #5f5f68;
+  --mid: #a1a1aa;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
 
-  /* Halal Jade — the single accent, locked across every surface */
-  --primary: #0f5f58;
-  --primary-dark: #0a4a44;
-  --primary-tint: rgba(15, 95, 88, 0.10);
-  --primary-ring: rgba(15, 95, 88, 0.20);
+  /* Signal Orange — the single accent, locked across every surface. White on it = 5.3:1 (AA) */
+  --primary: #b8461a;
+  --primary-dark: #9a3a15;
+  --primary-tint: rgba(184, 70, 26, 0.10);
+  --primary-ring: rgba(184, 70, 26, 0.20);
   /* Text/icon color that always sits ON a --primary fill */
   --on-primary: #ffffff;
 
   --accent-blue: #2f6f8f;
-  --accent-green: #0f5f58;
+  --accent-green: #b8461a;
   --danger: #b02a1e;
 
   /* Legacy variable names mapped to the palette */
   --secondary: #2f6f8f;
-  --success: #0f5f58;
+  --success: #b8461a;
   --warning: #9a6b1f;
-  --dark: #16201e;
-  --light: #f8f6f2;
-  --gray: #5e6a67;
-  --border: #e9e3d9;
+  --dark: #18181b;
+  --light: #f4f4f5;
+  --gray: #5f5f68;
+  --border: #e4e4e7;
 
   /* Radii — one scale, applied everywhere (shape consistency lock) */
   --radius-sm: 10px;
@@ -45,18 +45,18 @@
   --radius-lg: 20px;
 
   /* Flat "gradients" (kept as variable names so references don't break) */
-  --gradient-primary: #0f5f58;
-  --gradient-success: #0f5f58;
+  --gradient-primary: #b8461a;
+  --gradient-success: #b8461a;
   --gradient-danger: #b02a1e;
   --gradient-gold: #9a6b1f;
-  --gradient-dark: #16201e;
+  --gradient-dark: #18181b;
 
   /* Layered, tinted shadows — depth without muddiness */
-  --shadow-sm: 0 1px 2px rgba(22, 32, 30, 0.05);
-  --shadow-md: 0 1px 2px rgba(22, 32, 30, 0.04), 0 8px 24px -12px rgba(22, 32, 30, 0.14);
-  --shadow-lg: 0 2px 4px rgba(22, 32, 30, 0.05), 0 18px 40px -16px rgba(22, 32, 30, 0.20);
-  --shadow-primary: 0 8px 24px -10px rgba(15, 95, 88, 0.45);
-  --shadow-success: 0 8px 24px -12px rgba(15, 95, 88, 0.35);
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -12px rgba(24, 24, 27, 0.14);
+  --shadow-lg: 0 2px 4px rgba(24, 24, 27, 0.05), 0 18px 40px -16px rgba(24, 24, 27, 0.20);
+  --shadow-primary: 0 8px 24px -10px rgba(184, 70, 26, 0.45);
+  --shadow-success: 0 8px 24px -12px rgba(184, 70, 26, 0.35);
   --shadow-danger: 0 8px 24px -12px rgba(176, 42, 30, 0.35);
 
   color-scheme: light;
@@ -64,43 +64,43 @@
 
 /* True dark theme — stamped via data-theme, with prefers-color-scheme fallback */
 :root[data-theme="dark"] {
-  --bg: #0d1413;
-  --bg-subtle: #121a19;
-  --surface: #16201e;
-  --surface-2: #1b2624;
-  --ink: #eff3f1;
-  --ink-soft: #9aa6a3;
-  --mid: #6a7773;
-  --line: rgba(239, 243, 241, 0.10);
-  --line-strong: rgba(239, 243, 241, 0.16);
+  --bg: #0e0e10;
+  --bg-subtle: #131316;
+  --surface: #18181b;
+  --surface-2: #1f1f23;
+  --ink: #f4f4f5;
+  --ink-soft: #a1a1aa;
+  --mid: #71717a;
+  --line: rgba(244, 244, 245, 0.10);
+  --line-strong: rgba(244, 244, 245, 0.16);
 
-  /* Lifted jade so it reads on dark; ink sits on the fill, never white */
-  --primary: #5ec9b4;
-  --primary-dark: #7ed8c6;
-  --primary-tint: rgba(94, 201, 180, 0.14);
-  --primary-ring: rgba(94, 201, 180, 0.28);
-  --on-primary: #06211d;
+  /* Lifted orange so it reads on dark; ink sits on the fill, never white */
+  --primary: #ec8a5f;
+  --primary-dark: #f3a47f;
+  --primary-tint: rgba(236, 138, 95, 0.14);
+  --primary-ring: rgba(236, 138, 95, 0.28);
+  --on-primary: #2a1208;
 
   --accent-blue: #6fa8cd;
-  --accent-green: #5ec9b4;
+  --accent-green: #ec8a5f;
   --danger: #e0705f;
 
   --secondary: #6fa8cd;
-  --success: #5ec9b4;
+  --success: #ec8a5f;
   --warning: #d9b065;
   /* --dark and --light are used by components as literal dark/light SURFACES
      (e.g. the header top-bar and footer are `background: var(--dark); color: white`).
      They must NOT be inverted here or those bars go white-on-white. */
-  --dark: #16201e;
-  --light: #f8f6f2;
-  --gray: #9aa6a3;
-  --border: rgba(239, 243, 241, 0.10);
+  --dark: #18181b;
+  --light: #f4f4f5;
+  --gray: #a1a1aa;
+  --border: rgba(244, 244, 245, 0.10);
 
-  --gradient-primary: #5ec9b4;
-  --gradient-success: #5ec9b4;
+  --gradient-primary: #ec8a5f;
+  --gradient-success: #ec8a5f;
   --gradient-danger: #e0705f;
   --gradient-gold: #d9b065;
-  --gradient-dark: #16201e;
+  --gradient-dark: #18181b;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -12px rgba(0, 0, 0, 0.6);

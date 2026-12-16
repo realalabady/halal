@@ -37,7 +37,7 @@
   padding: 20px;
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
 }
 
 .info-icon {
@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 95, 88, 0.1);
+  background: rgba(184, 70, 26, 0.1);
   border-radius: 12px;
   color: var(--primary);
   flex-shrink: 0;
@@ -91,7 +91,7 @@
   background: white;
   border-radius: 16px;
   padding: 30px;
-  box-shadow: 0 2px 12px rgba(22, 32, 30, 0.06);
+  box-shadow: 0 2px 12px rgba(24, 24, 27, 0.06);
 }
 
 .contact-form-card h2 {

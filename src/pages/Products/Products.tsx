@@ -3,6 +3,12 @@ import { useSearchParams, Link } from "react-router-dom";
 import { ChevronDown, Grid, List } from "lucide-react";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
+import {
+  CATEGORIES,
+  GROUPS,
+  categoryUrl,
+  categoriesOf,
+} from "../../constants/categories";
 import "./Products.css";
 
 const Products: React.FC = () => {
@@ -15,8 +21,27 @@ const Products: React.FC = () => {
 
   const featuredParam = searchParams.get("featured");
   const searchParam = searchParams.get("search");
+  const categoryParam = searchParams.get("category");
+  const activeCategory = CATEGORIES.find((c) => c.id === categoryParam);
+  const groupParam = searchParams.get("group");
+  const activeGroup = activeCategory
+    ? undefined
+    : GROUPS.find((g) => g.id === groupParam);
 
   let filteredProducts = [...products];
+
+  if (activeGroup) {
+    const ids = categoriesOf(activeGroup.id);
+    filteredProducts = filteredProducts.filter(
+      (p) => !!p.category && ids.includes(p.category),
+    );
+  }
+
+  if (activeCategory) {
+    filteredProducts = filteredProducts.filter(
+      (p) => p.category === activeCategory.id,
+    );
+  }
 
   if (featuredParam === "true") {
     filteredProducts = filteredProducts.filter((p) => p.featured);
@@ -63,6 +88,8 @@ const Products: React.FC = () => {
   const getPageTitle = () => {
     if (featuredParam === "true") return "عروض اليوم";
     if (activeSearch) return `نتائج البحث: ${activeSearch}`;
+    if (activeCategory) return activeCategory.name;
+    if (activeGroup) return activeGroup.name;
     return "جميع المنتجات";
   };
 
@@ -80,6 +107,28 @@ const Products: React.FC = () => {
         {/* Toolbar */}
         <div className="products-toolbar">
           <div className="filter-chips">
+            <Link
+              to="/products"
+              className={`filter-chip ${!activeCategory && !activeGroup ? "active" : ""}`}
+              aria-current={!activeCategory && !activeGroup ? "page" : undefined}
+            >
+              الكل
+            </Link>
+            {CATEGORIES.map((c) => (
+              <Link
+                key={c.id}
+                to={categoryUrl(c.id)}
+                className={`filter-chip ${
+                  activeCategory?.id === c.id || activeGroup?.id === c.group
+                    ? "active"
+                    : ""
+                }`}
+                aria-current={activeCategory?.id === c.id ? "page" : undefined}
+              >
+                {c.name}
+              </Link>
+            ))}
+            <span className="filter-divider" aria-hidden="true" />
             <button
               type="button"
               className={`filter-chip ${inStockOnly ? "active" : ""}`}

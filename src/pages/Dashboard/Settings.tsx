@@ -39,6 +39,7 @@ import { DEFAULT_BUSINESS_INFO } from "../../store/useStore";
 import type { BusinessInfo } from "../../store/useStore";
 import type { StoreSettings } from "../../services/firestore";
 import "./Settings.css";
+import { BRAND } from "../../constants/brand";
 
 const Settings: React.FC = () => {
   const { user } = useStore();
@@ -47,7 +48,7 @@ const Settings: React.FC = () => {
   const [activeTab, setActiveTab] = useState("store");
 
   const [storeSettings, setStoreSettings] = useState({
-    storeName: "حلال",
+    storeName: BRAND.nameAr,
     storeEmail: "",
     storePhone: "",
     storeAddress: "المملكة العربية السعودية",
@@ -102,7 +103,7 @@ const Settings: React.FC = () => {
     smtpUser: "",
     smtpPassword: "",
     fromEmail: "",
-    fromName: "حلال",
+    fromName: BRAND.nameAr,
   });
   const [emailLoading, setEmailLoading] = useState(false);
 
@@ -549,7 +550,7 @@ const Settings: React.FC = () => {
                       />
                     ) : (
                       <div className="logo-placeholder">
-                        {storeSettings.storeName || "حلال"}
+                        {storeSettings.storeName || BRAND.nameAr}
                       </div>
                     )}
                     <div className="logo-actions">
@@ -1092,7 +1093,7 @@ const Settings: React.FC = () => {
                 <Mail size={22} />
                 <h2>إعدادات البريد الإلكتروني</h2>
               </div>
-              <p className="section-desc" style={{ marginBottom: "20px", color: "#5e6a67" }}>
+              <p className="section-desc" style={{ marginBottom: "20px", color: "#5f5f68" }}>
                 إعداد SMTP لإرسال إشعارات الطلبات للعملاء تلقائياً
               </p>
               <div className="settings-form">
@@ -1164,13 +1165,13 @@ const Settings: React.FC = () => {
                       onChange={(e) =>
                         setEmailSettings({ ...emailSettings, fromName: e.target.value })
                       }
-                      placeholder="حلال"
+                      placeholder={BRAND.nameAr}
                     />
                   </div>
                 </div>
-                <div className="info-box" style={{ marginTop: "20px", padding: "15px", background: "#f0ece3", borderRadius: "8px" }}>
+                <div className="info-box" style={{ marginTop: "20px", padding: "15px", background: "#ebebed", borderRadius: "8px" }}>
                   <h4 style={{ marginBottom: "10px", fontSize: "14px" }}>💡 إعدادات Gmail</h4>
-                  <ul style={{ fontSize: "13px", color: "#5e6a67", paddingRight: "20px" }}>
+                  <ul style={{ fontSize: "13px", color: "#5f5f68", paddingRight: "20px" }}>
                     <li>خادم SMTP: <code>smtp.gmail.com</code></li>
                     <li>المنفذ: <code>587</code></li>
                     <li>يجب تفعيل المصادقة الثنائية وإنشاء "كلمة مرور التطبيق" من حسابك</li>

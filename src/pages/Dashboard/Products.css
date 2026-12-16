@@ -141,7 +141,7 @@
 .filter-select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(22, 32, 30, 0.08);
+  box-shadow: 0 0 0 4px rgba(24, 24, 27, 0.08);
 }
 
 /* ============================================
@@ -151,7 +151,7 @@
   background: white;
   border-radius: 20px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(22, 32, 30, 0.06);
+  border: 1px solid rgba(24, 24, 27, 0.06);
   overflow: hidden;
 }
 
@@ -224,7 +224,7 @@
 }
 
 .stock-badge.in-stock {
-  background: rgba(15, 95, 88, 0.12);
+  background: rgba(184, 70, 26, 0.12);
   color: var(--accent-green);
 }
 
@@ -304,14 +304,14 @@
 .pagination-btn:hover:not(:disabled) {
   border-color: var(--primary);
   color: var(--primary);
-  background: rgba(22, 32, 30, 0.08);
+  background: rgba(24, 24, 27, 0.08);
 }
 
 .pagination-btn.active {
   background: var(--primary);
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 15px rgba(22, 32, 30, 0.08);
+  box-shadow: 0 4px 15px rgba(24, 24, 27, 0.08);
 }
 
 .pagination-btn:disabled {
@@ -325,7 +325,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(22, 32, 30, 0.7);
+  background: rgba(24, 24, 27, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;

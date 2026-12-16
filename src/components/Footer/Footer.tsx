@@ -15,10 +15,12 @@ import {
 } from "lucide-react";
 import { useStore } from "../../store/useStore";
 import "./Footer.css";
+import { BRAND } from "../../constants/brand";
+import BrandMark from "../BrandMark/BrandMark";
 
 const Footer: React.FC = () => {
   const { storeInfo, businessInfo } = useStore();
-  const storeName = storeInfo.storeName || "حلال";
+  const storeName = storeInfo.storeName || BRAND.nameAr;
   // مصدر واحد للهوية النظامية: التذييل والفاتورة يقرآن نفس الكتلة، فلا
   // يمكن أن يعرض أحدهما رقم سجل ويعرض الآخر غيره.
   const hasLegalIdentity =
@@ -34,22 +36,22 @@ const Footer: React.FC = () => {
             <div className="feature-item">
               <Truck size={32} />
               <div>
-                <h4>توصيل مبرّد</h4>
-                <p>لجميع مناطق المملكة</p>
+                <h4>توصيل سريع</h4>
+                <p>الذبائح مبرّدة خلال 24 ساعة، والأجهزة خلال 1 – 3 أيام</p>
               </div>
             </div>
             <div className="feature-item">
               <Shield size={32} />
               <div>
-                <h4>ذبح حلال</h4>
-                <p>بإشراف شرعي معتمد</p>
+                <h4>حلال وأصلي</h4>
+                <p>ذبح بإشراف شرعي، وأجهزة مختومة بضمان الوكيل</p>
               </div>
             </div>
             <div className="feature-item">
               <CreditCard size={32} />
               <div>
-                <h4>دفع آمن</h4>
-                <p>طرق دفع متعددة</p>
+                <h4>قسّطها بدون فوائد</h4>
+                <p>تابي، تمارا، مدى، وبطاقات الائتمان</p>
               </div>
             </div>
             <div className="feature-item">
@@ -69,10 +71,14 @@ const Footer: React.FC = () => {
           <div className="footer-grid">
             {/* About */}
             <div className="footer-section">
-              <h3 className="footer-title">{storeName}</h3>
+              <h3 className="footer-title footer-brand">
+                <BrandMark size={30} />
+                {storeName}
+              </h3>
               <p className="footer-about">
-                نبيع الأغنام والمواشي مباشرة من المربّين. نختار كل رأس بأنفسنا،
-                ونجهّزه بذبح حلال، ونوصله مبرّداً إلى بابك.
+                بين الأصالة والمستقبل: ذبائح نختارها من مزارع نعرفها، وجوالات
+                وساعات أصلية بضمان الوكيل. نسلّم كل طلب كما وصفناه، وندعمك بعد
+                الشراء لا قبله فقط.
               </p>
               <div className="footer-social">
                 <a href="#" className="social-link">

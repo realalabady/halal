@@ -4,21 +4,21 @@
    الفاتورة ورقة، والورق لا يتبع سمة المستخدم: تعريف الألوان محلياً على
    .invoice مقصود ولا يقرأ متغيّرات السمة العامة. لو قرأها لخرجت الفاتورة
    حبراً فاتحاً على خلفية داكنة عند من يستخدم الوضع الداكن، أو بيضاء على
-   بيضاء عند الطباعة. القيم نفسها قيم DESIGN.md (يشم جيد #0f5f58، حبر
-   #16201e) مثبّتةً على نسختها الفاتحة.
+   بيضاء عند الطباعة. القيم نفسها قيم DESIGN.md (يشم جيد #b8461a، حبر
+   #18181b) مثبّتةً على نسختها الفاتحة.
    ============================================================ */
 
 .invoice {
   /* رموز الفاتورة — نسخة فاتحة ثابتة من لوحة المتجر */
-  --inv-ink: #16201e;
-  --inv-ink-soft: #5e6a67;
-  --inv-mid: #a2aaa6;
-  --inv-line: #e9e3d9;
-  --inv-line-strong: #d8d1c5;
-  --inv-accent: #0f5f58;
-  --inv-accent-tint: rgba(15, 95, 88, 0.08);
+  --inv-ink: #18181b;
+  --inv-ink-soft: #5f5f68;
+  --inv-mid: #a1a1aa;
+  --inv-line: #e4e4e7;
+  --inv-line-strong: #d4d4d8;
+  --inv-accent: #b8461a;
+  --inv-accent-tint: rgba(184, 70, 26, 0.08);
   --inv-surface: #ffffff;
-  --inv-surface-2: #fbfaf7;
+  --inv-surface-2: #fafafa;
 
   --inv-mono: ui-monospace, "Geist Mono", "SFMono-Regular", Menlo, monospace;
 

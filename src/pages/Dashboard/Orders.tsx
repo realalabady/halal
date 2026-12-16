@@ -323,8 +323,8 @@ const Orders: React.FC = () => {
                             <span
                               className="status-badge"
                               style={{
-                                background: "#f0ece3",
-                                color: "#5e6a67",
+                                background: "#ebebed",
+                                color: "#5f5f68",
                               }}
                             >
                               عند الاستلام
@@ -516,7 +516,7 @@ const Orders: React.FC = () => {
                           alignItems: "center",
                           gap: "12px",
                           padding: "8px 0",
-                          borderBottom: "1px solid #f0ece3",
+                          borderBottom: "1px solid #ebebed",
                         }}
                       >
                         {item.image && (
@@ -535,7 +535,7 @@ const Orders: React.FC = () => {
                           <div style={{ fontWeight: 600, fontSize: "14px" }}>
                             {item.name}
                           </div>
-                          <div style={{ color: "#5e6a67", fontSize: "13px" }}>
+                          <div style={{ color: "#5f5f68", fontSize: "13px" }}>
                             الكمية: {item.quantity} × {formatPrice(item.price)}{" "}
                             ر.س
                           </div>

@@ -18,7 +18,46 @@ import {
 } from "lucide-react";
 import { useStore } from "../../store/useStore";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import { isHeritageCategory } from "../../constants/categories";
 import "./ProductDetail.css";
+
+// نصوص التوصيل والضمان تختلف بين عالمَي المتجر: الذبائح والأجهزة
+const PAGE_COPY = {
+  heritage: {
+    features: [
+      { title: "توصيل مبرّد", text: "خلال 24 ساعة داخل المدينة" },
+      { title: "ذبح حلال", text: "بإشراف شرعي في مسلخ معتمد" },
+      { title: "وزن معتمد", text: "الوزن الصافي بعد التنظيف" },
+    ],
+    delivery: [
+      "توصيل مبرّد خلال 24 ساعة داخل المدينة",
+      "توصيل مجاني للطلبات فوق 500 ر.س",
+      "إمكانية الاستلام المباشر من المسلخ",
+    ],
+    exchange: [
+      "بلّغنا خلال ساعتين من الاستلام عند وجود ملاحظة",
+      "نستبدل الطلب أو نرد المبلغ كاملاً",
+      "لا يشمل الطلبات المجهّزة حسب طلب خاص بعد الاستلام",
+    ],
+  },
+  tech: {
+    features: [
+      { title: "شحن مؤمَّن", text: "خلال 1 – 3 أيام لكل المملكة" },
+      { title: "ضمان الوكيل", text: "جهاز أصلي مختوم بفاتورة رسمية" },
+      { title: "استبدال خلال 7 أيام", text: "والجهاز بحالته الأصلية" },
+    ],
+    delivery: [
+      "شحن خلال 1 – 3 أيام عمل لكل مناطق المملكة",
+      "توصيل مجاني للطلبات فوق 500 ر.س",
+      "رقم تتبّع يصلك فور شحن الطلب",
+    ],
+    exchange: [
+      "استبدال أو استرجاع خلال 7 أيام من الاستلام",
+      "الجهاز بحالته الأصلية مع العلبة وجميع الملحقات",
+      "عيوب التصنيع يغطيها ضمان الوكيل بعد ذلك",
+    ],
+  },
+} as const;
 
 // تحويل HTML إلى نص عادي
 const stripHtml = (html: string): string => {
@@ -162,9 +201,18 @@ const ProductDetail: React.FC = () => {
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : 0;
 
-  // منتجات أخرى معروضة حالياً
+  const copy = isHeritageCategory(product.category)
+    ? PAGE_COPY.heritage
+    : PAGE_COPY.tech;
+
+  // منتجات أخرى من نفس القسم أولاً، ثم البقية — لا نقترح جوالاً بجانب ذبيحة
   const relatedProducts = products
     .filter((p) => p.id !== product.id)
+    .sort(
+      (a, b) =>
+        Number(b.category === product.category) -
+        Number(a.category === product.category),
+    )
     .slice(0, 4);
 
   return (
@@ -384,22 +432,22 @@ const ProductDetail: React.FC = () => {
               <div className="feature">
                 <Truck size={20} aria-hidden="true" />
                 <div>
-                  <strong>توصيل مبرّد</strong>
-                  <span>خلال 24 ساعة داخل المدينة</span>
+                  <strong>{copy.features[0].title}</strong>
+                  <span>{copy.features[0].text}</span>
                 </div>
               </div>
               <div className="feature">
                 <Shield size={20} aria-hidden="true" />
                 <div>
-                  <strong>ذبح حلال</strong>
-                  <span>بإشراف شرعي في مسلخ معتمد</span>
+                  <strong>{copy.features[1].title}</strong>
+                  <span>{copy.features[1].text}</span>
                 </div>
               </div>
               <div className="feature">
                 <RotateCcw size={20} aria-hidden="true" />
                 <div>
-                  <strong>وزن معتمد</strong>
-                  <span>الوزن الصافي بعد التنظيف</span>
+                  <strong>{copy.features[2].title}</strong>
+                  <span>{copy.features[2].text}</span>
                 </div>
               </div>
             </div>
@@ -468,9 +516,9 @@ const ProductDetail: React.FC = () => {
                     <Truck size={18} aria-hidden="true" /> التوصيل
                   </h4>
                   <ul>
-                    <li>توصيل مبرّد خلال 24 ساعة داخل المدينة</li>
-                    <li>توصيل مجاني للطلبات فوق 500 ر.س</li>
-                    <li>إمكانية الاستلام المباشر من المسلخ</li>
+                    {copy.delivery.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
                   </ul>
                 </div>
                 <div className="shipping-info-block">
@@ -478,9 +526,9 @@ const ProductDetail: React.FC = () => {
                     <RotateCcw size={18} aria-hidden="true" /> الاستبدال
                   </h4>
                   <ul>
-                    <li>بلّغنا خلال ساعتين من الاستلام عند وجود ملاحظة</li>
-                    <li>نستبدل الطلب أو نرد المبلغ كاملاً</li>
-                    <li>لا يشمل الطلبات المجهّزة حسب طلب خاص بعد الاستلام</li>
+                    {copy.exchange.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
                   </ul>
                 </div>
               </div>

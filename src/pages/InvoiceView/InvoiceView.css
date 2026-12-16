@@ -2,7 +2,7 @@
 
 .invoice-view {
   min-height: 100vh;
-  background: var(--bg-subtle, #f0ece3);
+  background: var(--bg-subtle, #ebebed);
   padding: 24px 16px 48px;
 }
 
@@ -31,12 +31,12 @@
 }
 
 .invoice-toolbar .btn-primary {
-  background: var(--primary, #0f5f58);
+  background: var(--primary, #b8461a);
   color: var(--on-primary, #fff);
 }
 
 .invoice-toolbar .btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark, #0a4a44);
+  background: var(--primary-dark, #9a3a15);
 }
 
 .invoice-toolbar .btn-primary:active:not(:disabled) {
@@ -50,8 +50,8 @@
 
 .invoice-toolbar .btn-outline {
   background: transparent;
-  border-color: var(--line, #e9e3d9);
-  color: var(--ink, #16201e);
+  border-color: var(--line, #e4e4e7);
+  color: var(--ink, #18181b);
 }
 
 .invoice-toolbar .btn-outline:hover {
@@ -63,7 +63,7 @@
   margin-inline: auto;
   border-radius: var(--radius-lg, 20px);
   overflow: hidden;
-  box-shadow: var(--shadow-lg, 0 18px 40px -16px rgba(22, 32, 30, 0.2));
+  box-shadow: var(--shadow-lg, 0 18px 40px -16px rgba(24, 24, 27, 0.2));
 }
 
 .invoice-state {
@@ -76,8 +76,8 @@
   padding: 32px 24px;
   border-radius: var(--radius-lg, 20px);
   background: var(--surface, #fff);
-  border: 1px solid var(--line, #e9e3d9);
-  color: var(--ink-soft, #5e6a67);
+  border: 1px solid var(--line, #e4e4e7);
+  color: var(--ink-soft, #5f5f68);
   text-align: center;
 }
 

@@ -76,7 +76,7 @@
 .message-subject {
   font-size: 13px;
   font-weight: 600;
-  color: #16201e;
+  color: #18181b;
   display: block;
   margin-bottom: 4px;
 }
@@ -111,12 +111,12 @@
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #16201e;
+  color: #18181b;
 }
 .message-body p {
   font-size: 14px;
   line-height: 1.8;
-  color: #2a3634;
+  color: #27272a;
   white-space: pre-wrap;
 }
 
