@@ -54,7 +54,7 @@ const Header: React.FC = () => {
               <div className="header-contact" />
             )}
             <div className="header-promo">
-              ذبائح طازجة يومياً · أجهزة أصلية بضمان الوكيل · تقسيط بدون فوائد
+              أجهزة أصلية بضمان الوكيل · شحن لكل المملكة · تقسيط بدون فوائد
             </div>
             <div className="header-links">
               {user ? (

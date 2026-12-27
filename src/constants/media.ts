@@ -12,16 +12,10 @@ const commons = (path: string, file: string, w = 1280) =>
   `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${file}/${w}px-${file}`;
 
 export const MEDIA = {
-  /** كبش عربي بصوف ذهبي ينظر للكاميرا — باب "الحلال" في البطل (4:3) */
-  heritageDoor: commons("1/11", "Baaa_-_panoramio.jpg", 960),
-  /** خروف كامل واقفاً في الظل، بلا قص — بطاقة قسم الذبائح (طولية) */
-  sheepTile: commons("b/bb", "Walachenschaf_Tiergarten_Worms_2011.JPG", 960),
-  /** ساعة أبل Series 10 تيتانيوم ذهبي بإضاءة درامية — باب "التقنية" في البطل */
+  /** ساعة أبل Series 10 تيتانيوم ذهبي بإضاءة درامية — باب الساعات في البطل */
   hero: commons("e/ef", "Apple_Watch_S10._%2854037613714%29.jpg"),
-  /** جالكسي S24 ألترا وآيفون وبكسل معاً على خلفية استوديو — بطاقة قسم الجوالات */
+  /** جالكسي S24 ألترا وآيفون وبكسل معاً على خلفية استوديو — باب الجوالات في البطل */
   phonesTile: commons("c/c5", "Samsung_Galaxy_S24_Ultra%2C_iPhone_13_Pro%2C_Google_Pixel.jpg", 960),
-  /** ساعة أبل بسوار رياضي داكن على خلفية رمادية فاتحة — بطاقة قسم الساعات */
-  watchesTile: commons("a/af", "Close_Up_of_Apple_Watch_8.jpg", 960),
   /** آيفون برو تيتانيوم فوق جالكسي S24 ألترا، تصوير استوديو أبيض — قسم القصة (4:5، بلا قص) */
   closeUp: commons("9/9b", "Samsung_Galaxy_S24_Ultra_and_iPhone_13_Pro_Backside.jpg", 960),
   /** جالكسي S24 ألترا على خلفية داكنة هادئة — الشريط العريض (النص فوق الجهة الفارغة) */

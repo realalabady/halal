@@ -4,7 +4,7 @@
 }
 
 /* ============================================
-   HERO — dark stage, asymmetric split (text 5fr / image 6fr).
+   HERO — dark stage, headline above two category doors.
    Locked to the dark palette in both themes: the device is the light source.
    ============================================ */
 .hero {
@@ -58,7 +58,7 @@
   max-width: 48ch;
 }
 
-/* Two doors — heritage (warm, sand) and future (cool, signal orange) */
+/* Two doors — phones and watches */
 .hero-doors {
   position: relative;
   container-type: inline-size;
@@ -85,11 +85,6 @@
     border-color 300ms ease;
 }
 
-.door--heritage {
-  --door-kicker: #e2c48f;
-  background: linear-gradient(180deg, #1f1a14, #17140f);
-}
-
 .door:hover {
   transform: translateY(-4px);
   border-color: rgba(255, 255, 255, 0.16);
@@ -106,7 +101,7 @@
 }
 
 .door-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 6 / 5;
   overflow: hidden;
   background: #0e0e10;
 }
@@ -117,6 +112,11 @@
   object-fit: cover;
   display: block;
   transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Portrait photo: shift the window down so all three phones stay whole */
+.door--phones .door-media img {
+  object-position: center 70%;
 }
 
 .door:hover .door-media img {
@@ -178,8 +178,8 @@
 .door-or {
   position: absolute;
   left: 50%;
-  /* vertical middle of the 4:3 photos: half of (column width × 3/4) */
-  top: calc((100cqw - 20px) / 2 * 0.375);
+  /* vertical middle of the 6:5 photos: half of (column width × 5/6) */
+  top: calc((100cqw - 20px) / 2 * 0.4167);
   transform: translate(-50%, -50%);
   width: 56px;
   height: 56px;
@@ -561,19 +561,8 @@
 }
 
 /* ============================================
-   HERO DETAILS — ghost CTA, live dot, floating spec chip
+   HERO DETAILS — live dot
    ============================================ */
-.hero-ghost {
-  color: var(--hero-ink);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.hero-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--hero-ink);
-}
-
 .pulse-dot {
   width: 7px;
   height: 7px;
@@ -588,123 +577,6 @@
   70%, 100% { box-shadow: 0 0 0 9px rgba(236, 138, 95, 0); }
 }
 
-.hero-chip {
-  position: absolute;
-  inset-inline-start: 20px;
-  bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  color: #f4f4f5;
-  background: rgba(24, 24, 27, 0.55);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  animation: chip-float 6s ease-in-out infinite;
-}
-
-.hero-chip span {
-  font-family: "Geist", system-ui, sans-serif;
-  font-size: 12px;
-  color: #a1a1aa;
-  letter-spacing: 0.01em;
-  direction: ltr;
-  text-align: end;
-}
-
-.hero-chip strong {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-@keyframes chip-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-/* ============================================
-   CATEGORIES — two-up, offset second tile (zig-zag), label below image
-   ============================================ */
-.categories {
-  padding: 88px 0 0;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 22px;
-  align-items: start;
-}
-
-.category-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  color: var(--ink);
-}
-
-.category-grid > .category-tile--lead {
-  grid-row: span 2;
-}
-
-.category-media {
-  border-radius: 28px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 40px -24px rgba(24, 24, 27, 0.18);
-}
-
-.category-tile--lead .category-media {
-  aspect-ratio: 4 / 5;
-}
-
-.category-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.category-tile:hover .category-media img {
-  transform: scale(1.04);
-}
-
-.category-label {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.category-label h2 {
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
-}
-
-.category-label p {
-  color: var(--ink-soft);
-  font-size: 15px;
-  max-width: 40ch;
-}
-
-.category-label svg {
-  flex-shrink: 0;
-  margin-top: 6px;
-  color: var(--primary);
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.category-tile:hover .category-label svg {
-  transform: translateX(-6px);
-}
-
 .step-index {
   display: block;
   font-family: "Geist Mono", ui-monospace, monospace;
@@ -715,8 +587,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot,
-  .hero-chip {
+  .pulse-dot {
     animation: none;
   }
 
@@ -778,18 +649,6 @@
   .process-steps {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .category-grid > .category-tile--lead {
-    grid-row: auto;
-  }
-
-  .categories {
-    padding-top: 56px;
   }
 
   .featured-section,

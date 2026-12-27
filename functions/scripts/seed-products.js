@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * يزرع كتالوج المتجر — الذبائح والأجهزة (جوالات وساعات ذكية) — في متجر واحد:
+ * يزرع كتالوج المتجر — جوالات وساعات ذكية — في متجر واحد:
  *
  *   stores/{storeId}/products/{autoId}
  *
- * البيانات في functions/scripts/data/sheep-products.json و device-products.js
- * — عدّلها هناك لا هنا.
+ * البيانات في functions/scripts/data/device-products.js — عدّلها هناك لا هنا.
  *
  * الاستخدام:
  *   node functions/scripts/seed-products.js <storeId> [plan|apply|replace]
@@ -24,11 +23,7 @@
  */
 
 const admin = require("firebase-admin");
-const devices = require("./data/device-products");
-const sheep = require("./data/sheep-products");
-
-const products = [...sheep.products, ...devices.products];
-const CATEGORIES = [sheep.CATEGORY, ...devices.CATEGORIES];
+const { products, CATEGORIES } = require("./data/device-products");
 
 const [storeId, modeArg] = process.argv.slice(2);
 const mode = modeArg || "plan";

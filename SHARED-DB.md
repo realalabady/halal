@@ -189,7 +189,7 @@ All four use the Admin SDK and bypass rules. Authenticate first with either
 | `npm run store:admin -- <id> <uid\|email> [--revoke]` | Grant/revoke admin **in one store only**. Use this after `store:create`, or to add more admins. |
 | `npm run store:move -- <from> <to> [collection] [plan\|apply\|copy]` | Move a collection between stores. Copies, verifies every id landed, then deletes from source. |
 | `npm run store:migrate -- <id> [plan\|apply\|overwrite]` | One-off: lift the legacy top-level collections into `stores/{id}/*`. Already run for `leapsmart`. |
-| `npm run store:seed -- <id> [plan\|apply\|replace]` | Seed the sheep catalogue from `functions/scripts/data/sheep-products.js`. Matches existing docs by `slug`, so `apply` is idempotent. |
+| `npm run store:seed -- <id> [plan\|apply\|replace]` | Seed the phone and watch catalogue from `functions/scripts/data/device-products.js`. Matches existing docs by `slug`, so `apply` is idempotent. |
 
 ### ⚠️ Mode is a positional word, not a flag
 

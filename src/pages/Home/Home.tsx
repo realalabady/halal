@@ -13,43 +13,43 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
 import { useReveal } from "../../hooks/useReveal";
 import { MEDIA } from "../../constants/media";
-import { categoryUrl, groupUrl } from "../../constants/categories";
+import { categoryUrl } from "../../constants/categories";
 import "./Home.css";
 
-// بابا البطل: كل باب ينقل الزائر إلى عالمه في صفحة المنتجات
+// بابا البطل: كل باب ينقل الزائر إلى قسمه في صفحة المنتجات
 const doors = [
   {
-    to: groupUrl("heritage"),
-    tone: "heritage",
-    image: MEDIA.heritageDoor,
-    alt: "كبش عربي بصوف ذهبي وقرنين ملتفّين ينظر إلى الكاميرا",
-    kicker: "الأصالة",
-    title: "الحلال",
-    text: "ذبائح نجدي وحري ونعيمي، كاملة أو بالحصة، تُذبح بإشراف شرعي وتصلك مبرّدة.",
-    cta: "تسوّق الذبائح",
+    to: categoryUrl("phones"),
+    tone: "phones",
+    image: MEDIA.phonesTile,
+    alt: "جالكسي S24 ألترا وآيفون وبكسل من الخلف على خلفية بيضاء",
+    kicker: "آيفون · جالكسي · بكسل",
+    title: "الجوالات",
+    text: "أحدث الجوالات بسعات وألوان متعددة، جديدة ومختومة بضمان الوكيل.",
+    cta: "تسوّق الجوالات",
   },
   {
-    to: groupUrl("tech"),
-    tone: "tech",
+    to: categoryUrl("watches"),
+    tone: "watches",
     image: MEDIA.hero,
     alt: "ساعة أبل Series 10 بهيكل تيتانيوم ذهبي وسوار ميلانيز",
-    kicker: "المستقبل",
-    title: "الجوالات والساعات",
-    text: "آيفون وجالكسي وبكسل وساعات أبل، أصلية بضمان الوكيل وتقسّطها بدون فوائد.",
-    cta: "تسوّق الأجهزة",
+    kicker: "ساعات أبل",
+    title: "الساعات الذكية",
+    text: "ساعات أبل بأحجامها وأسوارها، للرياضة والعمل والسهرة.",
+    cta: "تسوّق الساعات",
   },
 ] as const;
 
 const assurances = [
   {
     icon: BadgeCheck,
-    title: "مصدر نعرفه",
-    text: "ذبائح من مزارع نتعامل معها مباشرة، وأجهزة من الموزّع المعتمد بفاتورة رسمية.",
+    title: "أصلي ومختوم",
+    text: "أجهزة جديدة من الموزّع المعتمد، بفاتورة رسمية ورقم تسلسلي تتحقق منه.",
   },
   {
     icon: Truck,
-    title: "توصيل سريع",
-    text: "الذبائح مبرّدة خلال 24 ساعة داخل المدينة، والأجهزة خلال 1 – 3 أيام.",
+    title: "شحن لكل المملكة",
+    text: "من عرعر إلى بابك خلال 1 – 3 أيام، مع رقم تتبّع.",
   },
   {
     icon: CreditCard,
@@ -58,15 +58,15 @@ const assurances = [
   },
   {
     icon: ShieldCheck,
-    title: "حقك محفوظ",
-    text: "ذبح حلال بإشراف شرعي في مسلخ معتمد، وضمان الوكيل على كل جهاز.",
+    title: "ضمان الوكيل",
+    text: "صيانة وضمان في مراكز الخدمة المعتمدة داخل المملكة.",
   },
 ];
 
 const steps = [
   {
     title: "اختر",
-    text: "ذبيحة بالحصة التي تكفي مناسبتك، أو جهازاً بالسعة واللون الذي يناسبك.",
+    text: "الجهاز بالسعة واللون الذي يناسبك، والمواصفات مكتوبة كما هي.",
   },
   {
     title: "ادفع",
@@ -74,34 +74,7 @@ const steps = [
   },
   {
     title: "استلم",
-    text: "الذبيحة مبرّدة خلال 24 ساعة، والجهاز مختوماً خلال 1 – 3 أيام.",
-  },
-];
-
-const categories = [
-  {
-    to: categoryUrl("sheep"),
-    image: MEDIA.sheepTile,
-    alt: "خروف بصوف كثيف وقرنين واقف في الظل",
-    title: "الذبائح",
-    text: "نجدي، حري، ونعيمي. كاملة أو نصف أو ثلث.",
-    lead: true,
-  },
-  {
-    to: categoryUrl("phones"),
-    image: MEDIA.phonesTile,
-    alt: "جالكسي S24 ألترا وآيفون وبكسل من الخلف على خلفية بيضاء",
-    title: "الجوالات",
-    text: "آيفون، جالكسي، وبكسل بسعات وألوان متعددة.",
-    lead: false,
-  },
-  {
-    to: categoryUrl("watches"),
-    image: MEDIA.watchesTile,
-    alt: "ساعة أبل بسوار رياضي داكن تعرض الوقت على خلفية رمادية",
-    title: "الساعات الذكية",
-    text: "ساعات أبل بأحجامها وأسوارها، للرياضة والعمل والسهرة.",
-    lead: false,
+    text: "جهازك مختوماً خلال 1 – 3 أيام، مع فاتورته ورقم تتبّع الشحنة.",
   },
 ];
 
@@ -115,22 +88,22 @@ const Home: React.FC = () => {
 
   return (
     <div className="home" ref={revealRef}>
-      {/* Hero — one store, two worlds: the visitor picks a door */}
+      {/* Hero — the visitor picks a door: phones or watches */}
       <section className="hero">
         <div className="container">
           <div className="hero-head">
             <span className="hero-eyebrow">
               <span className="pulse-dot" aria-hidden="true" />
-              متجر واحد، عالمان
+              أجهزة أصلية بضمان الوكيل
             </span>
             <h1>
-              بين الأصالة
+              جوالك وساعتك
               <br />
-              <span className="hero-accent">والمستقبل</span>
+              <span className="hero-accent">من مكان واحد</span>
             </h1>
             <p>
-              من المزرعة إلى مائدتك، ومن المستودع إلى يدك. اختر طريقك وابدأ
-              التسوّق.
+              جوالات وساعات ذكية جديدة ومختومة، نشحنها من عرعر إلى كل مناطق
+              المملكة. اختر القسم وابدأ التسوّق.
             </p>
           </div>
 
@@ -183,33 +156,6 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Categories — one tall lead tile, two stacked beside it */}
-      <section className="categories">
-        <div className="container">
-          <div className="category-grid">
-            {categories.map((c, i) => (
-              <Link
-                key={c.title}
-                to={c.to}
-                className={`category-tile reveal${c.lead ? " category-tile--lead" : ""}`}
-                style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-              >
-                <div className="category-media">
-                  <img src={c.image} alt={c.alt} loading="lazy" />
-                </div>
-                <div className="category-label">
-                  <div>
-                    <h2>{c.title}</h2>
-                    <p>{c.text}</p>
-                  </div>
-                  <ChevronLeft size={22} aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Featured — bento: one editorial tile alongside the featured items */}
       {featuredProducts.length > 0 && (
         <section className="featured-section">
@@ -218,8 +164,8 @@ const Home: React.FC = () => {
               <div className="bento-tile reveal">
                 <h2>الأكثر طلباً هذا الأسبوع</h2>
                 <p>
-                  من المزرعة ومن المستودع، اخترناها لأنها الأكثر طلباً هذا
-                  الأسبوع ومتوفرة للتوصيل الآن.
+                  أجهزة اخترناها لأنها الأكثر طلباً هذا الأسبوع ومتوفرة للشحن
+                  الآن.
                 </p>
                 <Link to="/products?featured=true" className="tile-link">
                   كل العروض <ChevronLeft size={18} aria-hidden="true" />
@@ -248,7 +194,7 @@ const Home: React.FC = () => {
       >
         <div className="container">
           <p className="reveal">
-            نختار كل ذبيحة وكل جهاز بأنفسنا، ونسلّمه لك كما وصفناه.
+            نفحص كل جهاز قبل شحنه، ونسلّمه لك كما وصفناه.
           </p>
         </div>
       </section>
@@ -287,14 +233,14 @@ const Home: React.FC = () => {
               />
             </div>
             <div className="story-text reveal">
-              <h2>ما نثق به، في متجر واحد</h2>
+              <h2>جهاز أصلي، وبائع يرد عليك</h2>
               <p>
-                بدأنا بالحلال: ذبائح نختارها بأنفسنا من مزارع نعرفها، تُذبح
-                بإشراف شرعي وتصل مبرّدة في يومها.
+                نشتري من الموزّعين المعتمدين مباشرة، ونسلّم كل جهاز مختوماً
+                بفاتورته وضمان الوكيل.
               </p>
               <p>
-                ثم أضفنا ما يحمله كل واحد منا في جيبه ومعصمه: جوالات وساعات
-                أصلية من الموزّع المعتمد، بنسخة الشرق الأوسط وضمان الوكيل.
+                لا سوق موازية ولا أجهزة مجدّدة تُباع على أنها جديدة. وإذا
+                احتجتنا بعد الشراء، تجدنا على الرقم نفسه.
               </p>
               <Link to="/about" className="story-link">
                 من نحن <ChevronLeft size={18} aria-hidden="true" />
@@ -342,8 +288,7 @@ const Home: React.FC = () => {
           <div className="cta-inner reveal">
             <h2>محتار في الاختيار؟</h2>
             <p>
-              راسلنا ونساعدك تختار الذبيحة المناسبة لمناسبتك، أو الجهاز
-              المناسب لاستخدامك وميزانيتك.
+              راسلنا ونساعدك تختار الجهاز المناسب لاستخدامك وميزانيتك.
             </p>
             <div className="cta-actions">
               <Link to="/products" className="btn btn-lg cta-primary">

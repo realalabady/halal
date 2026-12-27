@@ -3,12 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { ChevronDown, Grid, List } from "lucide-react";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
-import {
-  CATEGORIES,
-  GROUPS,
-  categoryUrl,
-  categoriesOf,
-} from "../../constants/categories";
+import { CATEGORIES, categoryUrl } from "../../constants/categories";
 import "./Products.css";
 
 const Products: React.FC = () => {
@@ -23,19 +18,8 @@ const Products: React.FC = () => {
   const searchParam = searchParams.get("search");
   const categoryParam = searchParams.get("category");
   const activeCategory = CATEGORIES.find((c) => c.id === categoryParam);
-  const groupParam = searchParams.get("group");
-  const activeGroup = activeCategory
-    ? undefined
-    : GROUPS.find((g) => g.id === groupParam);
 
   let filteredProducts = [...products];
-
-  if (activeGroup) {
-    const ids = categoriesOf(activeGroup.id);
-    filteredProducts = filteredProducts.filter(
-      (p) => !!p.category && ids.includes(p.category),
-    );
-  }
 
   if (activeCategory) {
     filteredProducts = filteredProducts.filter(
@@ -89,7 +73,6 @@ const Products: React.FC = () => {
     if (featuredParam === "true") return "عروض اليوم";
     if (activeSearch) return `نتائج البحث: ${activeSearch}`;
     if (activeCategory) return activeCategory.name;
-    if (activeGroup) return activeGroup.name;
     return "جميع المنتجات";
   };
 
@@ -109,8 +92,8 @@ const Products: React.FC = () => {
           <div className="filter-chips">
             <Link
               to="/products"
-              className={`filter-chip ${!activeCategory && !activeGroup ? "active" : ""}`}
-              aria-current={!activeCategory && !activeGroup ? "page" : undefined}
+              className={`filter-chip ${!activeCategory ? "active" : ""}`}
+              aria-current={!activeCategory ? "page" : undefined}
             >
               الكل
             </Link>
@@ -118,11 +101,7 @@ const Products: React.FC = () => {
               <Link
                 key={c.id}
                 to={categoryUrl(c.id)}
-                className={`filter-chip ${
-                  activeCategory?.id === c.id || activeGroup?.id === c.group
-                    ? "active"
-                    : ""
-                }`}
+                className={`filter-chip ${activeCategory?.id === c.id ? "active" : ""}`}
                 aria-current={activeCategory?.id === c.id ? "page" : undefined}
               >
                 {c.name}

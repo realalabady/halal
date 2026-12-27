@@ -1,4 +1,4 @@
-# Design System: نبض (NABD) - Arabic Smartphone & Smartwatch Store
+# Design System: حلالي (HALLALY) - Arabic Smartphone & Smartwatch Store
 
 > RTL-first (Arabic primary, `dir="rtl"`). Trust-first device retail: phones (iPhone, Galaxy, Pixel) and Apple Watch.
 > This file is the single source of truth for the visual system. Values are
@@ -6,7 +6,7 @@
 
 ## 0. Brand
 
-- **Name:** نبض / NABD ("pulse") — the heartbeat a watch reads and the always-on phone in your hand.
+- **Name:** حلالي / HALLALY.
 - **Mark:** a soft squircle (phone screen / watch face) cut by a single pulse line, with a small crown notch on the edge. Component: `src/components/BrandMark/BrandMark.tsx`; favicon: `public/favicon.svg`. Same geometry everywhere, never redrawn.
 - **Lockup:** mark + Arabic wordmark (Tajawal 800, tracking -0.02em), mark on the inline-start side.
 - **Voice:** concrete and calm. Say what is true (أصلي، مختوم، ضمان الوكيل، 7 أيام استبدال)، no superlatives.
