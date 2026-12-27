@@ -70,7 +70,7 @@ const Footer: React.FC = () => {
         <div className="container">
           <div className="footer-grid">
             {/* About */}
-            <div className="footer-section">
+            <div className="footer-section footer-section--brand">
               <h3 className="footer-title footer-brand">
                 <BrandMark size={30} />
                 {storeName}
@@ -144,8 +144,8 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Contact */}
-            <div className="footer-section">
-              <h3 className="footer-title">تواصل معنا</h3>
+            <div className="footer-section footer-section--contact">
+              <h3 className="footer-title footer-contact-title">تواصل معنا</h3>
               <ul className="footer-contact">
                 <li>
                   <MapPin size={18} aria-hidden="true" />
